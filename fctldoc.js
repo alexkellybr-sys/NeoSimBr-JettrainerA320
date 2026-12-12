@@ -1,0 +1,42 @@
+/* Comandos de voo — glossário e manual NEOSIMBR (estrutura FCOM ATA 27) */
+window.FCTL_DOC={
+gloss:[
+['FLY-BY-WIRE','Comandos elétricos processados por computadores no lugar de cabos e polias.','Electrical commands processed by computers instead of cables and pulleys.'],
+['ELAC','Elevator Aileron Computer (2): profundores, ailerons e THS; lei normal.','Elevator Aileron Computer (2): elevators, ailerons and THS; normal law.'],
+['SEC','Spoiler Elevator Computer (3): spoilers; SEC 1 e 2 também profundores e THS como reserva. SEC 3 só spoilers.','Spoiler Elevator Computer (3): spoilers; SEC 1 and 2 also back up elevators and THS. SEC 3 spoilers only.'],
+['FAC','Flight Augmentation Computer (2): leme (yaw damper, trim, limitador de curso) e limites de velocidade.','Flight Augmentation Computer (2): rudder (yaw damper, trim, travel limiter) and speed limits.'],
+['FCDC','Flight Control Data Concentrator (2): leva os dados dos ELAC e SEC às telas.','Flight Control Data Concentrator (2): takes ELAC and SEC data to the displays.'],
+['SFCC','Slat Flap Control Computer (2): um canal de slats e um de flaps cada.','Slat Flap Control Computer (2): one slat channel and one flap channel each.'],
+['THS','Trimmable Horizontal Stabilizer: trim de arfagem; volante mecânico como reserva.','Trimmable Horizontal Stabilizer: pitch trim; mechanical wheel as backup.'],
+['SIDE STICK','Mola para o neutro, sem retorno; pede taxa de rolagem e fator de carga.','Spring-loaded to neutral, no feedback; demands roll rate and load factor.'],
+['TAKE OVER PB','Botão vermelho do stick: desconecta o AP; segurado, dá prioridade (40 s: permanente).','Red stick pushbutton: disconnects the AP; held, gives priority (40 s: latched).'],
+['DUAL INPUT','Comandos simultâneos dos dois sticks: somados, luzes verdes piscando e aviso sonoro.','Simultaneous inputs on both sticks: summed, flashing green lights and aural alert.'],
+['NORMAL LAW','Lei com todas as proteções; modos solo, voo e flare.','Law with all protections; ground, flight and flare modes.'],
+['ALTERNATE LAW','Perde atitude e inclinação; mantém fator de carga; estabilidades de alta e baixa velocidade.','Loses attitude and bank; keeps load factor; high and low speed stabilities.'],
+['DIRECT LAW','Stick direto às superfícies; sem proteções nem autotrim (USE MAN PITCH TRIM).','Stick direct to surfaces; no protections or autotrim (USE MAN PITCH TRIM).'],
+['MECHANICAL BACKUP','Arfagem pelo volante de trim (G ou Y); leme pelos pedais. MAN PITCH TRIM ONLY vermelho.','Pitch by trim wheel (G or Y); rudder by pedals. Red MAN PITCH TRIM ONLY.'],
+['ABNORMAL ATTITUDE LAW','Fora do envelope: alternada só com fator de carga; depois, sem passar para direta.','Out of the envelope: alternate with load factor only; afterwards, no reversion to direct.'],
+['V ALPHA PROT / MAX','Proteção de alto ângulo de ataque: faixa âmbar e preta / topo vermelho.','High angle of attack protection: amber and black band / red top.'],
+['ALPHA FLOOR','Potência máxima automática pelo autothrust em alto ângulo de ataque; A.FLOOR.','Automatic maximum thrust by autothrust at high angle of attack; A.FLOOR.'],
+['VSW','Velocidade de alarme de estol em alternada e direta.','Stall warning speed in alternate and direct law.'],
+['LOAD FACTOR','+2,5/−1 g limpo; +2/0 g com flaps.','+2.5/−1 g clean; +2/0 g with flaps.'],
+['BANK ANGLE PROTECTION','67° máximo; volta a 33° ao soltar; 45° com proteção de velocidade/alfa ativa.','67° maximum; returns to 33° on release; 45° with speed/alpha protection active.'],
+['PITCH ATTITUDE PROTECTION','30° (até 20° conforme configuração) para cima, 15° para baixo.','30° (down to 20° per configuration) up, 15° down.'],
+['GROUND SPOILERS','Spoilers 1 a 5 no toque (armados e manetes em idle ou reverso).','Spoilers 1 to 5 at touchdown (armed and thrust levers at idle or reverse).'],
+['SPEED BRAKES','Spoilers 2 a 4; com AP, máximo ≈ metade. Inibição possível.','Spoilers 2 to 4; with AP, maximum ≈ half. Inhibition possible.'],
+['ROLL SPOILERS','Spoilers 2 a 5 ajudam os ailerons na rolagem.','Spoilers 2 to 5 assist the ailerons in roll.'],
+['DAMPING MODE','Atuador passivo, vigiado pelo seu computador; assume se o ativo falhar.','Passive actuator, monitored by its computer; takes over if the active one fails.'],
+['WTB','Wing Tip Brakes: travam slats ou flaps nas duas asas; não soltam em voo.','Wing Tip Brakes: lock slats or flaps on both wings; cannot be released in flight.'],
+['A-LOCK','Trava alpha/velocidade: impede recolher os slats; A-LOCK azul piscando.','Alpha/speed lock: prevents slat retraction; pulsing blue A-LOCK.'],
+['RUDDER TRAVEL LIMITER','Limita leme e pedais conforme a velocidade.','Limits rudder and pedals with speed.'],
+['PEDALS DISC','Botão do volante do steering que desliga os pedais da roda do nariz.','Steering handle button disconnecting the pedals from the nose wheel.'],
+['1+F','Configuração 1 com flaps: só no solo ou recolhendo; recolhe sozinha na VFE.','Configuration 1 with flaps: only on ground or retracting; retracts automatically at VFE.']
+],
+manual:[
+{n:'27-10-10',t:{pt:'Descrição geral',en:'General description'},b:{pt:'Fly-by-wire: 2 ELAC, 3 SEC e 2 FAC comandam ailerons, profundores, THS, leme e 5 spoilers por asa; 2 FCDC levam os dados às telas. Três sistemas hidráulicos (G, B, Y). Slats (5 por asa) e flaps (2 por asa) por 2 SFCC. Backup mecânico: THS pelo volante de trim e leme pelos pedais.',en:'Fly-by-wire: 2 ELACs, 3 SECs and 2 FACs command ailerons, elevators, THS, rudder and 5 spoilers per wing; 2 FCDCs take data to the displays. Three hydraulic systems (G, B, Y). Slats (5 per wing) and flaps (2 per wing) via 2 SFCCs. Mechanical backup: THS via trim wheel and rudder via pedals.'}},
+{n:'27-10-20',t:{pt:'Controles e indicações',en:'Controls and indications'},tbl:[['Item','Descrição / Description'],['ELAC, SEC, FAC pb','apagado normal; FAULT âmbar; OFF branco'],['Side sticks','taxa de rolagem / fator de carga; TAKE OVER'],['Luzes de prioridade','seta vermelha = stick desativado; verde = tem prioridade e o outro fora do neutro'],['SPEED BRAKE','RET, ARM (ground spoilers), 1/2, FULL'],['FLAPS','0, 1, 2, 3, FULL (1+F no solo / recolhendo)'],['Volantes de trim / RUD TRIM','trim manual do THS / trim do leme com RESET']]},
+{n:'27-20-10',t:{pt:'Leis de comando de voo',en:'Flight control laws'},tbl:[['Lei / Law','Proteções / Protections','PFD'],['NORMAL','fator de carga, atitude, alfa, alta velocidade, inclinação','"=" verdes'],['ALTERNATE','fator de carga; estabilidades de alta e baixa velocidade','X âmbar'],['ALTN sem proteções reduzidas','só fator de carga','X âmbar'],['DIRECT','nenhuma; sem autotrim','X âmbar, USE MAN PITCH TRIM'],['MECHANICAL BACKUP','nenhuma; trim e pedais','MAN PITCH TRIM ONLY vermelho']]},
+{n:'27-20-20',t:{pt:'Limites das proteções (lei normal)',en:'Protection limits (normal law)'},tbl:[['Proteção / Protection','Valor / Value'],['Fator de carga','+2,5 / −1 g limpo; +2 / 0 g com flaps'],['Atitude','30° (até 20°) up; 15° down'],['Inclinação','67°; volta a 33° ao soltar; 45° com proteção de alfa ou velocidade'],['Alto ângulo de ataque','V alfa prot / V alfa max; alpha floor (A.FLOOR)'],['Alta velocidade','acima de VMO/MMO, nariz para cima não anulável']]},
+{n:'27-30-10',t:{pt:'Redundância',en:'Redundancy'},tbl:[['Superfície','Hidráulica / Computadores'],['Ailerons','G, B / ELAC 1, 2'],['Profundores','B, G (esq.) · Y, B (dir.) / ELAC, SEC 1, 2'],['THS','G, Y / ELAC, SEC; volante mecânico'],['Leme','G, B, Y / FAC; pedais mecânicos'],['Spoilers 1·2·3·4·5','G·Y·B·Y·G / SEC 3·3·1·1·2']]},
+{n:'27-40-10',t:{pt:'Procedimentos anormais',en:'Abnormal procedures'},tbl:[['Alerta / Alert','Ações / Actions','STATUS'],['F/CTL ELAC 1(2) FAULT','ELAC OFF THEN ON; se falhar, OFF','CAT 3 SINGLE ONLY; INOP ELAC'],['F/CTL SPLR FAULT','nenhuma','LDG DIST PROC APPLY; INOP SPLR'],['F/CTL FCDC 1+2 FAULT','monitorar computadores (painéis FLT CTL)','F/CTL IND LOST'],['F/CTL FLAP SYS 1 FAULT','GPWS FLAP MODE OFF','FLAPS SLOW; ENG 1 APPR IDLE ONLY'],['F/CTL FLAPS LOCKED','respeitar a velocidade máxima','FLAP 3 para pouso; QRH'],['F/CTL SLATS FAULT','reciclar a alavanca de flaps','ALTN LAW; direta com trem embaixo; QRH'],['F/CTL ALTN LAW (PROT LOST)','MAX SPEED 320/.77','WHEN L/G DN: DIRECT LAW'],['F/CTL DIRECT LAW (PROT LOST)','MAN PITCH TRIM USE; manobrar com cuidado; SPD BRK não usar','—']]}
+]};

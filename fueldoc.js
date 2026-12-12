@@ -1,0 +1,39 @@
+/* Combustível — glossário e manual NEOSIMBR (estrutura FCOM ATA 28) */
+window.FUEL_DOC={
+gloss:[
+['CENTER TANK','Tanque central na fuselagem; duas bombas; tem prioridade de alimentação quando as bombas funcionam.','Centre tank in the fuselage; two pumps; has feed priority when its pumps run.'],
+['INNER TANK','Tanque interno de cada asa; duas bombas; alimenta o motor do mesmo lado.','Inner tank of each wing; two pumps; feeds the same-side engine.'],
+['OUTER TANK','Tanque externo de cada asa; transfere por gravidade para o interno pelas transfer valves.','Outer tank of each wing; transfers by gravity to the inner tank via the transfer valves.'],
+['SURGE (VENT) TANK','Tanque de ventilação na ponta da asa: protege contra sobrepressão e expansão térmica.','Vent tank at the wing tip: protects against overpressure and thermal expansion.'],
+['TRANSFER VALVES','Duas por asa; abrem quando um tanque interno chega ao nível baixo (≈750 kg); fecham no próximo reabastecimento.','Two per wing; open when an inner tank reaches low level (≈750 kg); close at the next refuelling.'],
+['LP VALVE','Válvula de baixa pressão que corta o combustível para o motor (ENG MASTER OFF ou FIRE pb).','Low pressure valve that cuts fuel to the engine (ENG MASTER OFF or FIRE pb).'],
+['APU LP VALVE','Válvula de baixa pressão do APU; abre com o APU funcionando.','APU low pressure valve; opens with the APU running.'],
+['X FEED','Crossfeed: liga ou isola os lados esquerdo e direito. ON branco = comandado; OPEN verde = aberta.','Crossfeed: connects or isolates the left and right sides. White ON = commanded; green OPEN = open.'],
+['MODE SEL','AUTO: bombas do central automáticas; MAN: pelos botões; FAULT: lógica automática falhou.','AUTO: centre pumps automatic; MAN: by pushbuttons; FAULT: automatic logic failed.'],
+['CENTER PUMP AUTO LOGIC','Funcionam após a partida, param com slats estendidos e voltam ao recolher; param com central vazio e por recirculação (asas cheias).','Run after start, stop with slats extended and resume at retraction; stop with centre empty and for recirculation (wings full).'],
+['FUEL RECIRCULATION','Parte do combustível resfria o óleo das IDG e volta às asas.','Part of the fuel cools the IDG oil and returns to the wings.'],
+['FOB','Fuel On Board: combustível total. Caixa âmbar: parte não utilizável.','Fuel On Board: total fuel. Amber box: part not usable.'],
+['F.USED','Combustível consumido por motor desde a partida.','Fuel burnt per engine since start.'],
+['FQI / FLSCU','Indicação de quantidade e sensores de nível; dois traços âmbar = modo degradado.','Quantity indication and level sensors; two amber dashes = degraded mode.'],
+['LO (pump)','LO âmbar: bomba ligada sem pressão.','Amber LO: pump on without pressure.'],
+['CTR TK FEEDG','Memo verde: o central está alimentando os motores.','Green memo: centre tank feeding the engines.'],
+['FUEL X FEED memo','Memo verde: X FEED aberto.','Green memo: X FEED open.'],
+['OUTER TK FUEL XFRD','Memo verde: pelo menos uma transfer valve aberta.','Green memo: at least one transfer valve open.'],
+['REFUELG','Memo verde: porta do painel de reabastecimento aberta.','Green memo: refuel panel door open.'],
+['REFUEL PANEL','Painel na fuselagem sob a asa direita: quantidade pré-selecionada e real, válvulas e modo.','Panel on the fuselage under the right wing: preselected and actual quantity, valves and mode.'],
+['REFUEL COUPLING','Ponto de reabastecimento por pressão sob a asa direita (opção na esquerda).','Pressure refuelling coupling under the right wing (option on the left).'],
+['MAGNETIC LEVEL INDICATOR','Indicador magnético para medir o combustível manualmente; rente à superfície.','Magnetic indicator to measure fuel manually; flush with the surface.'],
+['WATER DRAIN VALVE','Dreno de água em cada tanque; conferir sem vazamento.','Water drain in each tank; check no leak.'],
+['SHROUD DRAIN MAST','Drena combustível que vaze do sistema; conferir sem pingar.','Drains fuel leaking from the system; check no dripping.'],
+['GRAVITY FEEDING','Alimentação do motor por gravidade quando as bombas do tanque falham (limites de altitude).','Engine feeding by gravity when the tank pumps fail (altitude limits).'],
+['FUEL IMBALANCE','Diferença entre as asas; corrigir com X FEED ON e bombas do lado mais leve OFF, após descartar vazamento.','Difference between wings; correct with X FEED ON and lighter side pumps OFF, after ruling out a leak.'],
+['MIN TAKEOFF FUEL','Combustível mínimo para decolagem: 1 500 kg.','Minimum takeoff fuel: 1 500 kg.']
+],
+manual:[
+{n:'28-10-10',t:{pt:'Descrição geral',en:'General description'},b:{pt:'Tanques: central (fuselagem), internos e externos (asas), mais tanques de ventilação. Total utilizável ≈19 000 kg. Duas bombas no central e duas em cada interno. Cada interno alimenta o seu motor; o central alimenta os dois com prioridade; X FEED liga os lados. Transfer valves passam o combustível do externo ao interno. LP valves dos motores e do APU.',en:'Tanks: centre (fuselage), inner and outer (wings), plus vent tanks. Total usable ≈19 000 kg. Two pumps in the centre and two in each inner tank. Each inner feeds its engine; the centre feeds both with priority; X FEED links the sides. Transfer valves pass fuel from outer to inner. Engine and APU LP valves.'}},
+{n:'28-10-20',t:{pt:'Controles — painel FUEL',en:'Controls — FUEL panel'},tbl:[['Comando / Control','Normal','Outros / Others'],['L/R TK PUMP 1, 2','apagado (funcionando) / dark (running)','OFF branco; FAULT âmbar (baixa pressão)'],['CTR TK PUMP 1, 2','apagado (pelo MODE SEL)','OFF; FAULT'],['MODE SEL','apagado (AUTO)','MAN branco; FAULT âmbar'],['X FEED','apagado (fechada)','ON branco (comandada); OPEN verde (aberta)']]},
+{n:'28-10-30',t:{pt:'Lógica das bombas do central (AUTO)',en:'Centre pump logic (AUTO)'},tbl:[['Situação / Situation','Bombas do central / Centre pumps'],['Após a partida / After start','funcionam / run'],['Slats estendidos / Slats extended','param / stop'],['Slats recolhidos / Slats retracted','voltam / resume'],['Asas cheias (recirculação) / Wings full (recirculation)','param até ≈500 kg consumidos dos internos'],['Central vazio / Centre empty','param / stop']]},
+{n:'28-10-40',t:{pt:'Indicações — página FUEL e E/WD',en:'Indications — FUEL page and E/WD'},tbl:[['Item','Normal','Anormal / Abnormal'],['Bombas / Pumps','em linha verde','LO âmbar; cruzada âmbar (OFF); cruzada verde (parada auto)'],['X FEED / LP valves','verde','âmbar: trânsito ou desacordo'],['Transfer valves','vertical verde (fechada, interno não baixo)','horizontal verde (aberta, interno baixo); âmbar anormal'],['Quantidades / Quantities','verde','caixa âmbar não disponível; traços FQI degradado'],['FOB','verde','caixa (meia caixa no E/WD) âmbar: parte não utilizável'],['Temperatura','verde','âmbar com alerta']]},
+{n:'28-10-50',t:{pt:'Operação normal',en:'Normal operation'},tbl:[['Fase / Phase','Ação / Action'],['Inspeção / Walk-around','indicadores magnéticos, drenos, portas do painel e do ponto de reabastecimento, entrada do surge tank, shroud drain mast'],['Preparação / Preparation','todas as bombas ON (luzes apagadas), MODE SEL AUTO, X FEED fechado; FOB ≥ 1 500 kg e conforme o plano'],['Voo / Flight','central primeiro (AUTO); transferência automática dos externos'],['Após o voo / Post flight','todas as bombas OFF']]},
+{n:'28-10-60',t:{pt:'Procedimentos anormais',en:'Abnormal procedures'},tbl:[['Alerta / Alert','Ações / Actions','STATUS'],['FUEL CTR TK PUMP 1(2) LO PR','X FEED ON; CTR TK PUMP OFF','INOP CTR TK PUMP'],['FUEL CTR TK PUMPS LO PR','CTR TK PUMP 1+2 OFF','CTR TK FUEL UNUSABLE'],['FUEL L(R) TK PUMP 1(2) LO PR','PUMP OFF (sem MASTER CAUT)','INOP'],['FUEL L(R) TK PUMP 1+2 LO PR','MODE SEL MAN; PUMPS OFF','alimentação por gravidade / gravity feeding'],['FUEL IMBALANCE','descartar vazamento; X FEED ON; bombas do lado leve OFF','—']]}
+]};

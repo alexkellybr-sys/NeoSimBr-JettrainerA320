@@ -1,0 +1,42 @@
+/* Motores — glossário e manual NEOSIMBR (estrutura FCOM ATA 70-80, IAE V2500) */
+window.ENG_DOC={
+gloss:[
+['IAE V2500','Turbofan de dois eixos (N1 e N2) usado neste curso, como no CBT.','Two-spool turbofan (N1 and N2) used in this course, as in the CBT.'],
+['N1','Rotor de baixa: fan + compressor de baixa + turbina de baixa.','Low speed rotor: fan + low pressure compressor + low pressure turbine.'],
+['N2','Rotor de alta: compressor de alta + turbina de alta; move a caixa de acessórios.','High speed rotor: high pressure compressor + high pressure turbine; drives the accessory gearbox.'],
+['EPR','Engine Pressure Ratio: parâmetro principal de potência do V2500.','Engine Pressure Ratio: main V2500 thrust parameter.'],
+['EGT','Temperatura dos gases de escape.','Exhaust gas temperature.'],
+['FF','Fuel flow: fluxo de combustível por motor.','Fuel flow per engine.'],
+['FADEC','Controle digital do motor com autoridade total; dois canais A e B por motor.','Full authority digital engine control; two channels A and B per engine.'],
+['IGNITERS A / B','Dois ignitores por motor; alternam a cada partida automática; AB na partida manual e na ignição contínua.','Two igniters per engine; alternate each automatic start; AB on manual start and continuous ignition.'],
+['START VALVE','Válvula de partida pneumática; fecha a 43% de N2.','Pneumatic start valve; closes at 43% N2.'],
+['ENG MASTER','Liga a partida (com MODE IGN/START) e corta o motor em OFF.','Starts (with MODE IGN/START) and shuts down the engine at OFF.'],
+['MODE SELECTOR','CRANK / NORM / IGN START.','CRANK / NORM / IGN START.'],
+['MAN START','Botão do overhead que abre a válvula de partida na partida manual.','Overhead pushbutton that opens the start valve for manual start.'],
+['N1 MODE','Botão do overhead que passa o comando de EPR para N1.','Overhead pushbutton that reverts control from EPR to N1.'],
+['RATED / UNRATED N1','Modo N1 com limites calculados / sem limites calculados.','N1 mode with computed limits / without computed limits.'],
+['THRUST LIMIT MODE','TOGA, FLX, MCT, CL, MREV no canto do E/WD, com EPR limite.','TOGA, FLX, MCT, CL, MREV in the E/WD corner, with EPR limit.'],
+['FLEX','Potência reduzida de decolagem por temperatura assumida.','Reduced takeoff thrust by assumed temperature.'],
+['DETENTS','MAX REV, IDLE REV, IDLE, CL, FLX/MCT, TO/GA.','MAX REV, IDLE REV, IDLE, CL, FLX/MCT, TO/GA.'],
+['REV','Reverso de cascata: âmbar em trânsito, verde aberto.','Cascade reverser: amber in transit, green deployed.'],
+['IDLE (E/WD)','Os dois motores em idle em voo: pisca 10 s e fica fixo.','Both engines at idle in flight: flashes 10 s then steady.'],
+['COMMAND ARC','Arco azul do EPR atual ao EPR comandado pelo A/THR.','Blue arc from current EPR to EPR commanded by A/THR.'],
+['AUTO CRANK','Giro a seco automático do FADEC após partida abortada.','Automatic FADEC dry crank after an aborted start.'],
+['START FAULT','Partida abortada (ex.: IGNITION FAULT); luz FAULT âmbar.','Aborted start (e.g. IGNITION FAULT); amber FAULT light.'],
+['OIL LO PR','Pressão de óleo baixa: âmbar < 80 psi, vermelho < 60 psi.','Low oil pressure: amber < 80 psi, red < 60 psi.'],
+['OIL HI TEMP','Temperatura do óleo: pulsa > 156 °C, âmbar > 165 °C (ou > 156 °C por 15 min).','Oil temperature: pulses > 156 °C, amber > 165 °C (or > 156 °C for 15 min).'],
+['CLOG','Filtro de óleo ou combustível entupido.','Clogged oil or fuel filter.'],
+['NAC TEMP','Temperatura da nacele, mostrada se alguma passa de 320 °C.','Nacelle temperature, shown if one exceeds 320 °C.'],
+['EGT OVER LIMIT','EGT acima do limite; faixa vermelha no máximo atingido.','EGT above limit; red strip at max reached.'],
+['DISCREPANCY / CHECK','Diferença entre a indicação e o valor real.','Difference between indication and real value.'],
+['VIB','Vibração N1 e N2; pulsa acima de 5.','N1 and N2 vibration; pulses above 5.'],
+['F.USED','Combustível usado; congela no corte e zera na partida no solo.','Fuel used; frozen at shutdown and reset at ground start.']
+],
+manual:[
+{n:'70-10-10',t:{pt:'Descrição geral',en:'General description'},b:{pt:'Motor IAE V2500, dois eixos (N1, N2), câmara com ignitores A e B, caixa de acessórios movida pelo N2, FADEC de dois canais, reverso de cascata. Comandos: manetes, painel ENG MASTER/MODE no pedestal, painel ENG (MAN START, N1 MODE) no overhead. Indicações no E/WD e na página ENGINE.',en:'IAE V2500 engine, two spools (N1, N2), combustor with igniters A and B, accessory gearbox driven by N2, dual-channel FADEC, cascade reverser. Controls: thrust levers, ENG MASTER/MODE panel on the pedestal, ENG panel (MAN START, N1 MODE) on the overhead. Indications on the E/WD and ENGINE page.'}},
+{n:'70-20-10',t:{pt:'Partida automática',en:'Automatic start'},tbl:[['Passo / Step','Indicação / Indication'],['MODE IGN/START','FADEC energizados; página ENGINE'],['MASTER ON','válvula abre; F.USED zera; N2 sobe com fundo cinza'],['N2 ≈ 16%','ignitor A ou B; combustível; EGT sobe'],['N2 43%','válvula fecha; ignição desliga'],['N2 ≈ 58%','partida concluída; fundo cinza some'],['MODE NORM','página WHEEL']]},
+{n:'70-20-20',t:{pt:'Partida manual',en:'Manual start'},tbl:[['Passo / Step','Indicação / Indication'],['MODE IGN/START','FADEC energizados'],['MAN START ON','válvula abre (ON azul); N2 sobe'],['N2 máx. motorização (≈50 s)','MASTER ON: combustível e ignição AB'],['N2 43%','válvula fecha; ignição desliga'],['N2 ≈ 58%','motor estabilizado; MAN START OFF']]},
+{n:'70-30-10',t:{pt:'Potência e batentes',en:'Thrust and detents'},tbl:[['Batente / Detent','Uso / Use'],['TO/GA','decolagem e arremetida máximas'],['FLX/MCT','FLEX na decolagem; MCT com um motor'],['CL','subida máxima; posição normal com A/THR'],['IDLE','marcha lenta'],['IDLE REV / MAX REV','reverso']]},
+{n:'70-40-10',t:{pt:'Indicações',en:'Indications'},tbl:[['Item','Normal','Anormal / Abnormal'],['EPR','verde; círculo branco (manete); âmbar (máx.)','âmbar cruzado: modo EPR perdido'],['EGT','verde','âmbar piscando acima do normal; vermelho acima do limite'],['N1 / N2','verde; N2 com fundo cinza na partida','N1 pulsa vermelho > 100%; cruz vermelha no N2'],['Óleo','verde','âmbar < 80 psi; vermelho < 60 psi; temp. âmbar > 165 °C'],['Bleed (partida)','verde','âmbar < 21 psi']]},
+{n:'70-50-10',t:{pt:'Procedimentos anormais',en:'Abnormal procedures'},tbl:[['Alerta / Alert','Ações / Actions'],['ENG 1(2) EPR MODE FAULT','N1 MODE 1 e 2 ON; ajustar manetes'],['ENG 2 START FAULT (IGNITION FAULT)','auto crank; MASTER OFF'],['ENG 1 OIL LO PR (< 60 psi)','manete IDLE; MASTER OFF'],['ENG 1 OIL HI TEMP','LAND ASAP; manete IDLE; MASTER OFF'],['ENG 1 OIL LO TEMP','atrasar decolagem; evitar potência alta'],['ENG 2 EGT OVER LIMIT','manete abaixo do limite'],['OIL / FUEL FILTER CLOG','sem ação imediata'],['EGT DISCREPANCY','CHECK; acompanhar outros parâmetros']]}
+]};

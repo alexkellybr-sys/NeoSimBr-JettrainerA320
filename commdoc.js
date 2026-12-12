@@ -1,0 +1,41 @@
+/* Comunicações — glossário e manual NEOSIMBR (estrutura FCOM ATA 23) */
+window.COMM_DOC={
+gloss:[
+['RMP','Radio Management Panel: sintoniza os rádios VHF/HF (e reserva de navegação).','Radio Management Panel: tunes VHF/HF radios (and standby navigation).'],
+['ACP','Audio Control Panel: escolhe por onde transmitir e o que ouvir.','Audio Control Panel: selects where to transmit and what to hear.'],
+['ACTIVE','Frequência em uso no rádio escolhido.','Frequency in use on the selected radio.'],
+['STBY/CRS','Frequência em espera (ou curso, em navegação de reserva).','Standby frequency (or course, in standby navigation).'],
+['TRANSFER','Seta que troca STBY e ACTIVE.','Key that swaps STBY and ACTIVE.'],
+['SEL','Luz branca: um RMP está sintonizando um rádio que não é o dele.','White light: an RMP is tuning a radio that is not its own.'],
+['RMP DEDICADO','RMP 1 → VHF 1, RMP 2 → VHF 2, RMP 3 → VHF 3/HF.','RMP 1 → VHF 1, RMP 2 → VHF 2, RMP 3 → VHF 3/HF.'],
+['STBY NAV','Teclas de navegação de reserva, para falha dupla do FMGS.','Standby navigation keys, for dual FMGS failure.'],
+['TECLA DE TRANSMISSÃO','No ACP: escolhe o canal de fala (uma por vez, três luzes verdes).','On the ACP: selects the talk channel (one at a time, three green lights).'],
+['BOTÃO DE RECEPÇÃO','No ACP: puxado e aceso = ouve o canal; girar ajusta o volume.','On the ACP: pulled out and lit = hears the channel; turning adjusts volume.'],
+['INT/RAD','INT (travado) = microfone aberto no interfone; neutro; RAD (mola) = PTT.','INT (latched) = interphone hot mike; neutral; RAD (spring) = PTT.'],
+['PTT','Push To Talk: no side stick, no microfone de mão ou RAD.','Push To Talk: on the side stick, on the hand mike or RAD.'],
+['VOICE','Filtra o código Morse do auxílio para ouvir a voz (ATIS num VOR).','Filters the navaid Morse ident to hear the voice (ATIS on a VOR).'],
+['RESET','Cala o buzzer e apaga CALL, MECH e ATT.','Silences the buzzer and clears CALL, MECH and ATT.'],
+['SELCAL','Chamada seletiva: o solo chama só o seu avião (luz CALL).','Selective calling: the ground calls only your aircraft (CALL light).'],
+['MECH','Chamada de/para o mecânico no solo (buzina no nariz).','Call from/to the ground mechanic (horn at the nose).'],
+['ATT','Chamada de um comissário pelo interfone de cabine.','Call from a flight attendant through the cabin interphone.'],
+['PA','Passenger Address: anúncios aos passageiros (segurar a tecla).','Passenger Address: passenger announcements (hold the key).'],
+['CAB','Interfone de cabine: falar com os comissários.','Cabin interphone: talk to the flight attendants.'],
+['CALLS','Painel no overhead: MECH, FWD, AFT, ALL e EMER CALL.','Overhead panel: MECH, FWD, AFT, ALL and EMER CALL.'],
+['EMER CALL','Chamada de emergência: ON branco e CALL âmbar piscando.','Emergency call: white ON and amber CALL flashing.'],
+['CVR','Cockpit Voice Recorder: grava a cabine de comando.','Cockpit Voice Recorder: records the cockpit audio.'],
+['GND CTL','Liga o CVR (e o DFDR) no solo antes da partida.','Powers the CVR (and DFDR) on ground before engine start.'],
+['CVR TEST','Teste do CVR com freio de estacionamento: tom no alto-falante.','CVR test with parking brake set: tone on the loudspeaker.'],
+['AUDIO SWITCHING','Seletor no overhead: passa o CAPT ou o F/O para o ACP 3.','Overhead selector: transfers CAPT or F/O to ACP 3.'],
+['AUDIO 3 XFRD','Memo verde: áudio transferido para o ACP 3.','Green memo: audio transferred to ACP 3.'],
+['VHF EMITTING','Caution: VHF transmitindo continuamente (PTT preso).','Caution: VHF transmitting continuously (stuck PTT).'],
+['121.500','Frequência de emergência VHF (guarda).','VHF emergency frequency (guard).'],
+['7600','Código de transponder para falha de comunicação.','Transponder code for communication failure.']
+],
+manual:[
+{n:'23-10-10',t:{pt:'Descrição geral',en:'General description'},b:{pt:'Três VHF e até dois HF, interfone de voo e de cabine, PA, sistema de chamadas e CVR. A sintonia é feita pelos RMP; transmissão e recepção pelos ACP.\nVHF 3 normalmente fica em DATA (ACARS).',en:'Three VHFs and up to two HFs, flight and cabin interphone, PA, call system and CVR. Tuning is done through the RMPs; transmission and reception through the ACPs.\nVHF 3 is normally in DATA (ACARS).'}},
+{n:'23-10-20',t:{pt:'RMP',en:'RMP'},b:{pt:'Janelas ACTIVE e STBY/CRS, seta de transferência, teclas dos rádios, botão duplo (MHz/kHz), luz SEL, ON/OFF e teclas de navegação de reserva.\nQualquer RMP sintoniza qualquer rádio; ao transferir, a antiga ACTIVE vai só para a STBY do RMP usado.',en:'ACTIVE and STBY/CRS windows, transfer key, radio keys, dual knob (MHz/kHz), SEL light, ON/OFF and standby navigation keys.\nAny RMP tunes any radio; on transfer, the old ACTIVE goes only to the STBY of the RMP used.'},info:['rmp']},
+{n:'23-10-30',t:{pt:'ACP',en:'ACP'},b:{pt:'Teclas de transmissão (VHF 1-3, HF 1-2, INT, CAB) com luzes CALL, MECH e ATT; botões de recepção (rádios, interfone, PA e auxílios de navegação); INT/RAD; PA; VOICE; RESET.',en:'Transmission keys (VHF 1-3, HF 1-2, INT, CAB) with CALL, MECH and ATT lights; reception knobs (radios, interphone, PA and navaids); INT/RAD; PA; VOICE; RESET.'},info:['acp']},
+{n:'23-20-10',t:{pt:'Chamadas e PA',en:'Calls and PA'},b:{pt:'CALLS: MECH chama o mecânico; FWD/AFT/ALL mostram "CAPTAIN CALL" nos painéis dos comissários com chime alto/baixo; EMER CALL faz chamada de emergência (três chimes). PA pela tecla do ACP ou pelo fone da cabine.',en:'CALLS: MECH calls the mechanic; FWD/AFT/ALL show "CAPTAIN CALL" on the attendant panels with high/low chime; EMER CALL makes an emergency call (three chimes). PA through the ACP key or the cockpit handset.'},info:['calls']},
+{n:'23-70-10',t:{pt:'CVR',en:'CVR'},b:{pt:'Com energia, grava 5 min e para até a partida do 1º motor; depois AUTO até 5 min após o corte do último motor. GND CTL liga no solo. CVR TEST e CVR ERASE exigem solo e freio de estacionamento.',en:'With power, it records for 5 min and stops until the 1st engine start; then AUTO until 5 min after the last engine shutdown. GND CTL powers it on ground. CVR TEST and CVR ERASE need ground and parking brake.'},info:['rcdr']},
+{n:'23-90-10',t:{pt:'Falhas',en:'Failures'},tbl:[[{pt:'Falha',en:'Failure'},{pt:'Indicação',en:'Indication'},{pt:'Ação',en:'Action'}],[{pt:'VHF transmitindo',en:'VHF emitting'},{pt:'COM VHF x EMITTING (caution)',en:'COM VHF x EMITTING (caution)'},{pt:'Conferir e soltar os PTTs',en:'Check and release the PTTs'}],[{pt:'RMP',en:'RMP'},{pt:'Telas apagadas, sem ECAM',en:'Blank displays, no ECAM'},{pt:'RMP OFF; usar outro RMP (SEL acende)',en:'RMP OFF; use another RMP (SEL lights)'}],[{pt:'ACP',en:'ACP'},{pt:'Luzes apagadas, teclas sem efeito',en:'Lights off, keys without effect'},{pt:'AUDIO SWITCHING CAPT 3 ou F/O 3 (AUDIO 3 XFRD)',en:'AUDIO SWITCHING CAPT 3 or F/O 3 (AUDIO 3 XFRD)'}]],info:['aud','ewd']}
+]};

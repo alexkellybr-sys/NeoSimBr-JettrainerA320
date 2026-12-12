@@ -1,0 +1,10 @@
+/* NEOSIMBR — comandos no estilo do cockpit Airbus (painel cinza-azulado, seletores claros com traço preto) */
+window.ABK=(()=>{
+ const DEFS=`<defs><radialGradient id="abkCap" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3e7ea"/><stop offset="1" stop-color="#b9c0c6"/></radialGradient><linearGradient id="abkBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9cfd4"/><stop offset=".5" stop-color="#f4f6f7"/><stop offset="1" stop-color="#c3c9ce"/></linearGradient><filter id="abkSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.2" dy="2" stdDeviation="1.6" flood-color="#1c2630" flood-opacity=".55"/></filter></defs>`;
+ /* seletor redondo canelado (temperatura, LDG ELEV): saia clara com ranhuras, tampa clara, traço preto */
+ const round=(cx,cy,ang,r=21)=>{let fl='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;fl+=`<line x1="${cx+(r-3)*Math.cos(a)}" y1="${cy+(r-3)*Math.sin(a)}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="#9aa3ab" stroke-width="1.4"/>`}
+  return `<g filter="url(#abkSh)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#d5dade" stroke="#8b949c" stroke-width="1"/>${fl}<circle cx="${cx}" cy="${cy}" r="${r-5}" fill="url(#abkCap)" stroke="#a7afb6" stroke-width=".8"/></g><g transform="rotate(${ang} ${cx} ${cy})"><rect x="${cx-1.6}" y="${cy-r+1}" width="3.2" height="${r-3}" rx="1.4" fill="#111"/></g>`};
+ /* seletor de barra (PACK FLOW, X BLEED, MODE): barra clara com ponta e traço preto */
+ const bar=(cx,cy,ang,r=20)=>`<circle cx="${cx}" cy="${cy}" r="${r-4}" fill="#56636e" stroke="#3b454e" stroke-width="1"/><g transform="rotate(${ang} ${cx} ${cy})" filter="url(#abkSh)"><path d="M${cx-7} ${cy+r-2} L${cx-7} ${cy-r+8} Q${cx} ${cy-r-3} ${cx+7} ${cy-r+8} L${cx+7} ${cy+r-2} Q${cx} ${cy+r+3} ${cx-7} ${cy+r-2}Z" fill="url(#abkBar)" stroke="#8d969e" stroke-width="1"/><rect x="${cx-1.3}" y="${cy-r+1}" width="2.6" height="${r-2}" rx="1" fill="#111"/></g>`;
+ return {DEFS,round,bar};
+})();

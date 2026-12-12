@@ -1,0 +1,43 @@
+/* Elétrico — glossário e manual NEOSIMBR (estrutura FCOM ATA 24) */
+window.ELEC_DOC={
+gloss:[
+['IDG','Integrated Drive Generator: gerador com transmissão que mantém rotação constante (400 Hz).','Integrated Drive Generator: generator with a drive that keeps constant speed (400 Hz).'],
+['GEN 1 / GEN 2','Geradores dos motores, 115 V AC / 400 Hz, um por motor.','Engine generators, 115 V AC / 400 Hz, one per engine.'],
+['APU GEN','Gerador do APU; igual aos dos motores, sozinho alimenta o avião todo.','APU generator; identical to the engine ones, alone it powers the whole aircraft.'],
+['EXT PWR','Energia externa de solo; tem prioridade sobre o APU enquanto selecionada.','Ground external power; has priority over the APU while selected.'],
+['AC BUS 1 / 2','Barras de corrente alternada principais.','Main alternating current buses.'],
+['AC ESS BUS','Barra AC essencial; normal pela AC BUS 1, alternativa pela AC BUS 2 (AC ESS FEED), em emergência pelo EMER GEN ou STAT INV.','Essential AC bus; normally from AC BUS 1, alternate from AC BUS 2 (AC ESS FEED), in emergency from EMER GEN or STAT INV.'],
+['AC ESS SHED','Parte da AC ESS cortada quando só restam as baterias.','Part of AC ESS shed when only batteries remain.'],
+['TR 1 / TR 2','Transformadores-retificadores: AC → 28 V DC para DC BUS 1 e 2.','Transformer rectifiers: AC → 28 V DC for DC BUS 1 and 2.'],
+['ESS TR','TR essencial: alimenta a DC ESS a partir da AC ESS quando o lado normal falha.','Essential TR: feeds DC ESS from AC ESS when the normal side fails.'],
+['DC BUS 1 / 2','Barras DC principais.','Main DC buses.'],
+['DC BAT BUS','Barra das baterias: carrega as baterias ou recebe energia delas.','Battery bus: charges the batteries or receives power from them.'],
+['DC ESS BUS','Barra DC essencial; normal pela DC BAT, em falha pelo ESS TR ou baterias.','Essential DC bus; normally from DC BAT, on failure from the ESS TR or batteries.'],
+['DC ESS SHED','Parte da DC ESS cortada quando só restam as baterias.','Part of DC ESS shed when only batteries remain.'],
+['HOT BUS','Barras ligadas direto às baterias, sempre energizadas.','Buses wired directly to the batteries, always powered.'],
+['BAT 1 / BAT 2','Baterias de 28 V; mínimo 25,5 V na preparação; carregam pela DC BAT.','28 V batteries; 25.5 V minimum at preparation; charge from DC BAT.'],
+['BCL','Battery Charge Limiter: controla a ligação e a carga das baterias.','Battery Charge Limiter: controls battery connection and charging.'],
+['STAT INV','Inversor estático: transforma o DC das baterias em AC para a AC ESS.','Static inverter: converts battery DC into AC for AC ESS.'],
+['EMER GEN','Gerador de emergência acionado pelo hidráulico azul (RAT).','Emergency generator driven by blue hydraulics (RAT).'],
+['RAT','Ram Air Turbine: sai automaticamente com perda das barras AC 1 e 2 em voo; velocidade mínima para não estolar.','Ram Air Turbine: deploys automatically with loss of AC BUS 1 and 2 in flight; minimum speed to avoid stalling.'],
+['RAT & EMER GEN pb','No EMER ELEC PWR: FAULT vermelho se as AC 1 e 2 estão sem energia e o EMER GEN fora; MAN ON solta a RAT.','On EMER ELEC PWR: red FAULT if AC 1 and 2 unpowered and EMER GEN not on line; MAN ON deploys the RAT.'],
+['GEN 1 LINE','Botão do EMER ELEC PWR usado nos procedimentos de fumaça.','EMER ELEC PWR pushbutton used in smoke procedures.'],
+['BUS TIE','Liga ou separa os dois lados da rede AC.','Connects or separates the two sides of the AC network.'],
+['AC ESS FEED','Troca a alimentação da AC ESS entre AC BUS 1 (normal) e AC BUS 2 (ALTN).','Switches AC ESS supply between AC BUS 1 (normal) and AC BUS 2 (ALTN).'],
+['GALLEY pb','AUTO: galleys cortadas automaticamente com um só gerador em voo; OFF: cortadas; FAULT: gerador sobrecarregado.','AUTO: galleys shed automatically with a single generator in flight; OFF: shed; FAULT: generator overloaded.'],
+['GALLEY SHED','Indicação branca na página ELEC: galleys cortadas.','White ELEC page indication: galleys shed.'],
+['COMMERCIAL','Botão que corta cargas comerciais da cabine.','Pushbutton that sheds commercial cabin loads.'],
+['IDG DISC','Desconexão da IDG pelo botão com tampa (máx. 3 s); religa só no solo.','IDG disconnection with the guarded pushbutton (max 3 s); reconnect on ground only.'],
+['ELEC EMER CONFIG','Alarme vermelho: perda das barras AC 1 e 2; EMER GEN pela RAT; LAND ASAP.','Red warning: loss of AC BUS 1 and 2; EMER GEN via RAT; LAND ASAP.'],
+['RAT OUT / EMER GEN memos','Memos verdes: RAT fora e gerador de emergência alimentando.','Green memos: RAT out and emergency generator supplying.'],
+['ECAM general rule','Valor normal verde, título branco, unidades azuis; fora da faixa: valor e título âmbar.','Normal value green, title white, units cyan; out of range: value and title amber.']
+],
+manual:[
+{n:'24-10-10',t:{pt:'Descrição geral',en:'General description'},b:{pt:'Dois geradores de motor (IDG), um gerador de APU e energia externa alimentam as barras AC 1 e 2 (115 V / 400 Hz). TR 1 e TR 2 alimentam as barras DC 1 e 2 (28 V). Barras essenciais AC ESS e DC ESS. Duas baterias na DC BAT. Reserva: EMER GEN pela RAT, ESS TR e STAT INV.',en:'Two engine generators (IDG), an APU generator and external power feed AC BUS 1 and 2 (115 V / 400 Hz). TR 1 and TR 2 feed DC BUS 1 and 2 (28 V). Essential buses AC ESS and DC ESS. Two batteries on DC BAT. Backup: EMER GEN via RAT, ESS TR and STAT INV.'}},
+{n:'24-10-20',t:{pt:'Prioridades de alimentação AC',en:'AC supply priorities'},tbl:[['Barra / Bus','1ª','2ª','3ª','4ª'],['AC BUS 1','GEN 1','EXT PWR','APU GEN','GEN 2'],['AC BUS 2','GEN 2','EXT PWR','APU GEN','GEN 1'],['AC ESS','AC BUS 1','AC BUS 2 (ALTN)','EMER GEN','STAT INV']]},
+{n:'24-10-30',t:{pt:'Configurações',en:'Configurations'},tbl:[['Configuração / Configuration','Fontes / Sources','Observação / Note'],['Normal','GEN 1 + GEN 2','cada um no seu lado / each on its side'],['Um gerador / One generator','GEN, APU ou EXT pelo BUS TIE','galleys cortadas em voo / galleys shed in flight'],['AC BUS 1 FAULT','AC ESS FEED ALTN','DC 1 e DC BAT pela DC 2; ESS TR'],['EMER GEN','RAT + EMER GEN','AC ESS e DC ESS (ESS TR); LAND ASAP'],['Só baterias / Batteries only','BAT + STAT INV','barras SHED cortadas; APU start inibido']]},
+{n:'24-10-40',t:{pt:'Controles — painel ELEC e EMER ELEC PWR',en:'Controls — ELEC and EMER ELEC PWR panels'},tbl:[['Comando / Control','Normal','Outros / Others'],['BAT 1/2','apagado (AUTO)','OFF; FAULT'],['GEN 1/2, APU GEN','apagado','OFF; FAULT'],['IDG 1/2 (tampa / guard)','apagado','FAULT; pressionar desconecta / press disconnects'],['BUS TIE','apagado (AUTO)','OFF'],['AC ESS FEED','apagado (NORM)','FAULT; ALTN'],['EXT PWR','—','AVAIL verde; ON azul'],['GALLEY / COMMERCIAL','apagado','OFF; FAULT (GALLEY)'],['RAT & EMER GEN','apagado','FAULT vermelho; MAN ON']]},
+{n:'24-10-50',t:{pt:'Página ELEC — regras de cor',en:'ELEC page — colour rules'},tbl:[['Item','Normal','Anormal / Abnormal'],['Parâmetros / Parameters','verde','âmbar fora da faixa / amber out of range'],['Títulos / Titles','branco','âmbar'],['Unidades / Units','azul','—'],['Barras / Buses','verde','âmbar sem energia / amber unpowered; SHED âmbar'],['Linhas / Lines','verde: ligado / connected','sem linha: desligado / no line: disconnected'],['IDG','temperatura verde','LO PR / DISC âmbar'],['BAT','seta de carga / charge arrow','corrente âmbar: descarga alta / amber current: high discharge']]},
+{n:'24-10-60',t:{pt:'Operação normal',en:'Normal operation'},tbl:[['Fase / Phase','Ação / Action'],['Preparação / Preparation','BAT ≥ 25,5 V (com BAT OFF); BAT 1+2 AUTO; EXT PWR ON ou APU'],['Carga / Charging','≈20 min pela DC BAT / via DC BAT'],['Troca EXT → APU','EXT PWR OFF (APU disponível)'],['Partida / Start','cada GEN assume seu lado sozinho / each GEN takes its side'],['Corte total / Full shutdown','EXT PWR OFF, BAT 1 e 2 OFF']]},
+{n:'24-10-70',t:{pt:'Procedimentos anormais',en:'Abnormal procedures'},tbl:[['Alerta / Alert','Ações / Actions','STATUS'],['ELEC IDG 1(2) OIL LO PR','IDG 1(2) DISC (máx 3 s)','APU GEN até FL 390; INOP GEN, MAIN GALLEY'],['ELEC GEN 1(2) OVERLOAD','GALLEY OFF','INOP MAIN GALLEY'],['ELEC AC BUS 1 FAULT','AC ESS FEED ALTN','INOP AC BUS 1'],['ELEC EMER CONFIG','MIN RAT SPD; GEN 1+2 OFF THEN ON; BUS TIE OFF; GEN 1+2 OFF THEN ON; LAND ASAP','—']]}
+]};
