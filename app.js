@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=window.COURSE,B=C.blocks;
 const KEY='neosimbr-v1';
-const API=window.NEO_API||'';
+const API=window.NEO_API||'https://script.google.com/macros/s/AKfycbwBTmedXNBG3piGRuWwrvaEiVK1ni9eyb60NkhwGxA0FQ99vL8FE1zj7bIKktTJ4cr7/exec';
 let S={name:'',ok:{},bd:{},lang:'pt'};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 try{localStorage.removeItem('neosimbr-demo2');localStorage.removeItem('neosimbr-demo')}catch(e){}
@@ -347,7 +347,15 @@ const renderGate=()=>{$('#gate').innerHTML=`<div class="card" style="max-width:4
   bt.disabled=true;m.className='note';m.textContent=L==='en'?'Signing in…':'Entrando…';let r;try{r=await api('login',{email:em,pw})}catch(er){r={ok:false,err:'net'}}bt.disabled=false;m.className='bad';
   if(!r.ok){m.textContent=ta({pending:'pendLogin',off:'offLogin',net:'netLogin',server:'netLogin'}[r.err]||'badLogin');return}
   S.tok=r.token;applyState(r.state);const u=cur();m.textContent='';if(u&&u.role==='aluno'&&u.pair)S.me=u.pair;syncPairs();renderWho();renderAll();location.hash=gateTarget==='admin'&&u.role!=='admin'?'aluno':gateTarget;route()});
- $('#fg').addEventListener('click',()=>{$('#fgm').textContent=ta('forgotMsg')})};
+ $('#fg').addEventListener('click',()=>{const pre=$('#le').value.trim();$('#fgm').innerHTML=`<form id="fgf" style="margin-top:8px"><label for="fge" style="font-weight:600;display:block;margin:6px 0 4px">${L==='en'?'Your registered e-mail':'Seu e-mail cadastrado'}</label><input id="fge" type="email" required value="${esc(pre)}"><button class="pri" style="width:100%;margin-top:10px">${L==='en'?'Send me a link':'Enviar link por e-mail'}</button><p id="fgr" class="note" aria-live="polite"></p></form>`;
+  $('#fgf').addEventListener('submit',async ev=>{ev.preventDefault();const r_=$('#fgr'),bt=$('#fgf button');bt.disabled=true;r_.className='note';r_.textContent=L==='en'?'Sending…':'Enviando…';
+   let r;try{r=await api('forgot',{email:$('#fge').value.trim(),url:location.origin+location.pathname})}catch(er){r={ok:false}}bt.disabled=false;
+   if(r.ok){r_.className='ok';r_.textContent=L==='en'?'If this e-mail is registered, a link to set a new password was sent to it. It is valid for 1 hour (check spam too).':'Se este e-mail estiver cadastrado, enviamos para ele um link para criar uma nova senha. O link vale por 1 hora (confira também o spam).'}else{r_.className='bad';r_.textContent=ta('netLogin')}})})};
+const resetFlow=rt=>{history.replaceState(null,'',location.pathname+'#inicio');route();openD(L==='en'?'Set a new password':'Criar nova senha',`<form id="rsf"><label for="rs1">${L==='en'?'New password (min. 6)':'Nova senha (mín. 6)'}</label><input id="rs1" type="password" minlength="6" autocomplete="new-password" required><label for="rs2">${L==='en'?'Repeat the new password':'Repita a nova senha'}</label><input id="rs2" type="password" minlength="6" autocomplete="new-password" required><button class="pri" style="width:100%;margin-top:16px">${ta('save')}</button><p id="rsm" class="bad" aria-live="polite" style="min-height:1.4em"></p></form>`);
+ $('#rsf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#rsm');if($('#rs1').value!==$('#rs2').value){m.textContent=L==='en'?'The passwords do not match.':'As senhas não são iguais.';return}
+  m.className='note';m.textContent=L==='en'?'Saving…':'Salvando…';let r;try{r=await api('reset',{rt,pw:$('#rs1').value})}catch(er){r={ok:false,err:'net'}}m.className='bad';
+  if(r.ok){$('#dbody').innerHTML=`<p class="ok">${L==='en'?'Password changed. Sign in with the new password.':'Senha trocada! Entre com a nova senha.'}</p><button class="pri" id="rsok" style="width:100%">OK</button>`;$('#rsok').addEventListener('click',()=>{closeD();gateTarget='aluno';history.replaceState(null,'',location.pathname+'#aluno');route()})}
+  else m.textContent=r.err==='expired'?(L==='en'?'This link has expired or was already used. Ask for a new one under "Forgot my password".':'Este link expirou ou já foi usado. Peça outro em "Esqueci minha senha".'):r.err==='pwshort'?ta('pwShort'):ta('netLogin')})};
 document.addEventListener('click',e=>{if(e.target.closest('#li')){gateTarget='aluno';location.hash='entrar'}if(e.target.closest('#lo')){const tk=S.tok;api('logout',{token:tk}).catch(()=>{});dropSess();location.hash='inicio'}if(e.target.closest('#mypw'))pwForm()});
 const pwForm=()=>{openD(L==='en'?'Change my password':'Trocar minha senha',`<form id="pwf"><label for="pw0">${L==='en'?'Current password':'Senha atual'}</label><input id="pw0" type="password" autocomplete="current-password" required><label for="pw1">${L==='en'?'New password (min. 6)':'Nova senha (mín. 6)'}</label><input id="pw1" type="password" minlength="6" autocomplete="new-password" required><label for="pw2">${L==='en'?'Repeat the new password':'Repita a nova senha'}</label><input id="pw2" type="password" minlength="6" autocomplete="new-password" required><button class="pri" style="width:100%;margin-top:16px">${ta('save')}</button><p id="pwm" class="bad" aria-live="polite" style="min-height:1.4em"></p></form>`);
  $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm');if($('#pw1').value!==$('#pw2').value){m.textContent=L==='en'?'The passwords do not match.':'As senhas não são iguais.';return}
@@ -414,5 +422,6 @@ const route=()=>{const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'inici
  window.scrollTo(0,0);
  if(v==='aluno'&&!alunoLoaded){alunoLoaded=true;runLoad('stload',t('stl'),2600)}
  if(v==='agenda')renderAgenda()};
+{const m_=location.hash.match(/^#reset=([a-f0-9]{40,80})$/);if(m_)setTimeout(()=>resetFlow(m_[1]),50)}
 addEventListener('hashchange',route);seedUsers().then(()=>{syncPairs();renderWho();renderAll();route()});route();
 }
