@@ -9,7 +9,7 @@ try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catc
 try{localStorage.removeItem('neosimbr-demo2');localStorage.removeItem('neosimbr-demo')}catch(e){}
 const api=async(a,o={})=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a,token:S.tok||''},o))});return r.json()};
 let pushT=null,dirty=0,sent={};
-const CFG_DEF={show:1,discPct:20,discN:6,pixPct:10,inst:10,cardFee:3.99,pixKey:'alex.kelly.br@gmail.com',pixName:'ALEX KELLY',pixCity:'FORTALEZA',prices:{pk1:1490,pk2:5990,pk3:790,pk4:1390,pk5:490,pk6:390},discOn:{pk1:1,pk2:0,pk3:1,pk4:1,pk5:1,pk6:1}};
+const CFG_DEF={show:1,discPct:20,discN:6,pixPct:10,inst:10,cardFee:3.99,pixKey:'61449958000159',pixName:'NEOSIMBR',pixCity:'FORTALEZA',prices:{pk1:1490,pk2:5990,pk3:790,pk4:1390,pk5:490,pk6:390},discOn:{pk1:1,pk2:0,pk3:1,pk4:1,pk5:1,pk6:1}};
 const CF=()=>S.cfg||CFG_DEF;
 const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const brl2=v=>'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
