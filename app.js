@@ -139,7 +139,7 @@ const drawND=()=>{const s=$('#ndsvg'),cx=260,cy=420,R=360;let g='';
  g+=`<text x="16" y="392" fill="#2fd47a" font-size="14" font-family="Saira">GS 250  TAS 260</text><text x="16" y="410" fill="#22c8ec" font-size="13" font-family="Saira">${L==='en'?'TRAINING PLAN':'PLANO DE FORMAÇÃO'}</text>`;
  g+=`<text x="504" y="392" fill="#e45bd6" font-size="14" font-family="Saira" text-anchor="end">CHK</text><text x="504" y="410" fill="#e7eef9" font-size="13" font-family="Saira" text-anchor="end">A320 MCC</text>`;
  g+=`<path d="M252 404 L260 384 L268 404 M246 396 H274 M255 412 H265" stroke="#ffb020" stroke-width="3" fill="none"/>`;
- g+=`<g class="plane"><circle r="6" fill="#ffb020"/><circle r="11" fill="none" stroke="#ffb020" stroke-opacity=".5"/></g>`;
+ g+=`<g><path d="M13 0 C12 -1.2 10 -1.8 7 -1.8 L3 -1.8 L-4 -13 L-7 -13 L-3 -1.8 L-8 -1.8 L-11 -6 L-13 -6 L-11.5 -1.2 L-13 0 L-11.5 1.2 L-13 6 L-11 6 L-8 1.8 L-3 1.8 L-7 13 L-4 13 L3 1.8 L7 1.8 C10 1.8 12 1.2 13 0 Z" fill="#ffd21f" stroke="#050b14" stroke-width="1" stroke-linejoin="round" transform="scale(1.25)"/><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;.45;.5;.95;1" path="M260 384 L232 352 L296 315 L226 278 L300 241 L222 204 L300 167 L226 130 L300 93"/></g>`;
  s.innerHTML=g};
 
 /* início + curso */
