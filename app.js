@@ -279,8 +279,8 @@ const renderAgenda=()=>{try{applyRole()}catch(e){}
  $('#offers').innerHTML=of.length?of.map(k=>line(k,`<span class="row"><button class="pri" data-ok="${k}">${t('confirm')}</button><button data-no="${k}">${t('cant')}</button></span>`)).join(''):`<li><span class="busy">${need(p)<=0&&unlN(p)<=p.done?t('needblock'):t('nooffer')}</span></li>`;
  $('#confs').innerHTML=ok.length?ok.map(k=>line(k,`<button data-no="${k}">${t('cancel')}</button>`)).join(''):`<li><span class="busy">${t('noconf')}</span></li>`;renderSheet()};
 let FS={p:0,n:1};
-const renderSheet=()=>{const el=$('#ficha');if(!el||!window.SIM_SESS)return;if(!pairBy(FS.p)&&S.pairs[0]){FS.p=S.pairs[0].id;FS.n=Math.min(SSN(),S.pairs[0].done+1)}const ST=window.SKILL_TEST,pp=pairBy(FS.p)||S.pairs[0];el.innerHTML=(ST?`<p style="margin:0 0 10px"><button type="button" data-stguide="1">📘 ${L==='en'?'A320 Skill Test — examiner guide':'Skill Test A320 — guia do examinador'}</button></p>`:'')+SIM_SESS.sheetHTML(SCTX(),S.pairs,FS)+(ST&&pp&&FS.n===SSN()?ST.sheetHTML(L,pp,curSheet().st):'')};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-stguide]'),pr=e.target.closest('[data-stprint]');if(!g&&!pr||!window.SKILL_TEST)return;
+const renderSheet=()=>{const el=$('#ficha');if(!el||!window.SIM_SESS)return;{const u=cur();if(!u||u.role==='aluno'){el.innerHTML='';return}}if(!pairBy(FS.p)&&S.pairs[0]){FS.p=S.pairs[0].id;FS.n=Math.min(SSN(),S.pairs[0].done+1)}const ST=window.SKILL_TEST,pp=pairBy(FS.p)||S.pairs[0];el.innerHTML=(ST?`<p style="margin:0 0 10px"><button type="button" data-stguide="1">📘 ${L==='en'?'A320 Skill Test — examiner guide':'Skill Test A320 — guia do examinador'}</button></p>`:'')+SIM_SESS.sheetHTML(SCTX(),S.pairs,FS)+(ST&&pp&&FS.n===SSN()?ST.sheetHTML(L,pp,curSheet().st):'')};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-stguide]'),pr=e.target.closest('[data-stprint]');if(!g&&!pr||!window.SKILL_TEST)return;{const u=cur();if(!u||u.role==='aluno')return}
  if(pr){if(!SKILL_TEST.printGuide(L))alert(L==='en'?'Allow pop-ups to print.':'Permita pop-ups para imprimir.');return}
  openD(L==='en'?'A320 Skill Test — examiner guide':'Skill Test A320 — guia do examinador',SKILL_TEST.guideHTML(L)+`<p><button type="button" data-stprint="1">🖨 ${L==='en'?'Print guide':'Imprimir guia'}</button></p>`);dlg.style.maxWidth='min(980px,98vw)'});
 const curSheet=()=>{S.sheets=S.sheets||{};const a=S.sheets[FS.p]=S.sheets[FS.p]||{};return a[FS.n]=a[FS.n]||{fx:{},g:{a:{},b:{}},nt:''}};
@@ -291,7 +291,7 @@ document.addEventListener('change',e=>{if(!e.target.closest('#ficha'))return;con
  const sh=curSheet();if(t_.dataset.st){const[w,c]=t_.dataset.st.split('|');sh.st=sh.st||{a:{},b:{}};sh.st[w]=sh.st[w]||{};if(t_.value)sh.st[w][c]=t_.value;else delete sh.st[w][c];save();renderSheet();return}if(t_.dataset.stprof!=null){sh.st=sh.st||{a:{},b:{}};sh.st.prof=t_.value;save();return}if(t_.dataset.fx!=null){sh.fx[t_.dataset.fx]=t_.checked}if(t_.dataset.gr){const[w,k]=t_.dataset.gr.split('|');sh.g[w][k]=t_.value}if(t_.id==='fh-nt')sh.nt=t_.value;save()});
 document.addEventListener('click',e=>{if(!e.target.closest('#fh-sign'))return;const sh=curSheet();const nt=$('#fh-nt');if(nt)sh.nt=nt.value;const wasS=sh.signed;sh.signed=true;sh.date=new Date().toLocaleDateString(L==='en'?'en-GB':'pt-BR');sh.avg=SIM_SESS.avgOf(sh.g);sh.by=cur()?cur().name:'';const p=pairBy(FS.p);if(p&&!wasS){const nd=Object.keys(S.sheets[FS.p]).filter(n=>S.sheets[FS.p][n].signed).length;p.done=Math.max(p.done,nd);const kk=mineK(p).find(k=>S.asg[k].st==='ok');if(kk)delete S.asg[kk]}save();renderAgenda();try{renderAluno()}catch(er){}});
 $('#tb-dupla').addEventListener('click',()=>{tab='dupla';renderAgenda()});
-$('#tb-inst').addEventListener('click',()=>{tab='inst';renderAgenda()});
+$('#tb-inst').addEventListener('click',()=>{const u=cur();if(!u||u.role==='aluno')return;tab='inst';renderAgenda()});
 $('#me').addEventListener('change',e=>{S.me=+e.target.value;save();renderAgenda()});
 $('#per').addEventListener('change',e=>{S.per=Math.max(1,+e.target.value||1);save();renderAgenda()});
 $('#alt').addEventListener('change',e=>{S.alt=e.target.checked;save();renderAgenda()});
@@ -510,7 +510,7 @@ document.addEventListener('click',e=>{const ue=e.target.closest('[data-ue]'),ut=
  if(ud){const id=+ud.dataset.ud;if(delArm===id){S.users=S.users.filter(u=>u.id!==id);S._del=(S._del||[]).concat(id);delArm=null;syncPairs();save();renderAgenda()}else{delArm=id;admMsg(ta('confirmDel'),'bad')}renderAdmin()}});
 document.addEventListener('input',e=>{if(e.target.id==='admq'){aq=e.target.value.toLowerCase();renderAdmin()}});
 document.addEventListener('change',e=>{if(e.target.id==='admrole'){arole=e.target.value;renderAdmin()}if(e.target.id==='admfile'&&e.target.files[0]){importX(e.target.files[0]);e.target.value=''}});
-const applyRole=()=>{const u=cur();const st=u&&u.role==='aluno';$('#tb-inst').hidden=!!st;$('#mewrap').hidden=!!st;if(st){tab='dupla';if(u.pair)S.me=u.pair}};
+const applyRole=()=>{const u=cur();const st=!u||u.role==='aluno';$('#tb-inst').hidden=st;$('#mewrap').hidden=st;if(st){tab='dupla';$('#ag-inst').hidden=true;if(u&&u.pair)S.me=u.pair}else if(!window.SKILL_TEST&&!document.getElementById('stjs')){const sc=document.createElement('script');sc.id='stjs';sc.src='skilltest.js?v='+Date.now();sc.onload=()=>{try{renderSheet()}catch(e){}};document.body.appendChild(sc)}};
 
 /* rotas */
 const VIEWS=['inicio','curso','pacotes','agenda','aluno','admin','entrar'];
