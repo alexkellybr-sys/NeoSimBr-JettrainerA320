@@ -272,7 +272,7 @@ const renderAgenda=()=>{try{applyRole()}catch(e){}
  const ks=Object.keys(S.asg).sort();
  $('#esc').innerHTML=ks.length?ks.map(k=>{const a=S.asg[k],p=pairBy(a.p);if(!p)return '';const[pf,pm]=roles(p,k);return `<li><span><b>${fmt(k)}</b> — D${p.id} · ${sessLab(p,k)}<br><span class="note" style="margin:0">PF ${esc(pf)} · PM ${esc(pm)}</span></span><span class="pill ${a.st==='ok'?'p-ok':'p-of'}">${a.st==='ok'?t('confirmed'):t('offered')}</span></li>`}).join(''):`<li><span class="busy">${t('noslots')}</span></li>`;
  $('#me').innerHTML=S.pairs.map(p=>`<option value="${p.id}"${p.id===S.me?' selected':''}>D${p.id} — ${esc(p.a)} &amp; ${esc(p.b)}</option>`).join('');
- const p=pairBy(S.me);if(!p){$('#offers').innerHTML='';$('#confs').innerHTML='';return}
+ const p=pairBy(S.me);if(!p){$('#offers').innerHTML='';$('#confs').innerHTML='';renderSheet();return}
  $('#mestat').textContent=`${unlN(p)}/${SSN()} ${L==='en'?'sessions unlocked':'sessões liberadas'} · ${p.done}/${SSN()} ${t('sessdone')}`;
  const mk=mineK(p),line=(k,btn)=>{const[pf,pm]=roles(p,k);return `<li><span><b>${fmt(k)}</b> · ${sessLab(p,k)}<br><span class="note" style="margin:0">PF ${esc(pf)} · PM ${esc(pm)} · ${t('sess')}</span></span>${btn}</li>`};
  const of=mk.filter(k=>S.asg[k].st==='of'),ok=mk.filter(k=>S.asg[k].st==='ok');
