@@ -70,7 +70,7 @@ dist:['Distribuir horários automaticamente','Distribute slots automatically'],c
 agnote:['',''],
 reset:['Reiniciar demonstração','Restart demo'],prog:['Progresso da teoria','Theory progress'],
 stnote:['Perguntas escritas pela NEOSIMBR sobre os temas de cada capítulo. Conferir com a documentação atual antes do uso real.','Questions written by NEOSIMBR on each chapter topic. Check against current documentation before real use.'],
-foot:['Endereço, CNPJ e contato a preencher','Address, company ID and contact to be added'],close:['Fechar','Close'],
+foot:['Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, CEP 61774-120 (próximo à divisa com Fortaleza / acesso ao Porto das Dunas)\nCNPJ 61.449.958/0001-59\nContato: +55 85 98765-5555','Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, Brazil, ZIP 61774-120 (near the Fortaleza border / access to Porto das Dunas)\nCNPJ (company ID) 61.449.958/0001-59\nContact: +55 85 98765-5555'],close:['Fechar','Close'],
 hello:['Olá, ','Hello, '],student:['Área do aluno','Student area'],
 lessons:['aulas','lessons'],quizzes:['quizzes','quizzes'],final:['Avaliação final','Final assessment'],
 lesson:['Aula','Lesson'],doquiz:['Fazer quiz','Take quiz'],redo:['Refazer quiz','Retake quiz'],done:['Concluído','Completed'],
