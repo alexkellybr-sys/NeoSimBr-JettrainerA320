@@ -70,7 +70,7 @@ dist:['Distribuir horários automaticamente','Distribute slots automatically'],c
 agnote:['',''],
 reset:['Reiniciar demonstração','Restart demo'],prog:['Progresso da teoria','Theory progress'],
 stnote:['Perguntas escritas pela NEOSIMBR sobre os temas de cada capítulo. Conferir com a documentação atual antes do uso real.','Questions written by NEOSIMBR on each chapter topic. Check against current documentation before real use.'],
-foot:['Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, CEP 61774-120 (próximo à divisa com Fortaleza / acesso ao Porto das Dunas)\nCNPJ 61.449.958/0001-59','Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, Brazil, ZIP 61774-120 (near the Fortaleza border / access to Porto das Dunas)\nCNPJ (company ID) 61.449.958/0001-59'],footc:['Contato (WhatsApp):','Contact (WhatsApp):'],close:['Fechar','Close'],
+inst:['Instalar app','Install app'],foot:['Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, CEP 61774-120 (próximo à divisa com Fortaleza / acesso ao Porto das Dunas)\nCNPJ 61.449.958/0001-59','Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, Brazil, ZIP 61774-120 (near the Fortaleza border / access to Porto das Dunas)\nCNPJ (company ID) 61.449.958/0001-59'],footc:['Contato (WhatsApp):','Contact (WhatsApp):'],close:['Fechar','Close'],
 hello:['Olá, ','Hello, '],student:['Área do aluno','Student area'],
 lessons:['aulas','lessons'],quizzes:['quizzes','quizzes'],final:['Avaliação final','Final assessment'],
 lesson:['Aula','Lesson'],doquiz:['Fazer quiz','Take quiz'],redo:['Refazer quiz','Retake quiz'],done:['Concluído','Completed'],
@@ -158,6 +158,7 @@ const renderInfo=()=>{
 
 /* dialog */
 const dlg=$('#dlg');const openD=(ti,h)=>{$('#dt').textContent=ti;$('#dbody').innerHTML=h;$$('#dbody [data-wm]').forEach(el=>el.style.backgroundImage=el.dataset.wm==='light'?wm('%23ffffff','%23000000'):wm());try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+window.NEO_OPEND=(t,h)=>openD(t,h);window.NEO_LANG=()=>L;
 const closeD=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
 $('#dx').addEventListener('click',closeD);
 
@@ -527,3 +528,27 @@ const route=()=>{const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'inici
 {const m_=location.hash.match(/^#reset=([a-f0-9]{40,80})$/);if(m_)setTimeout(()=>resetFlow(m_[1]),50);const t_=location.hash.match(/^#trial=([a-f0-9]{40,80})$/);if(t_)setTimeout(()=>trialLink(t_[1]),50);setTimeout(renderTrialBtn,0)}
 addEventListener('hashchange',route);seedUsers().then(()=>{syncPairs();renderWho();renderAll();route()});route();
 }
+/* ===== App instalável (PWA): botão "Instalar app" ===== */
+(function(){const btn=document.getElementById('instbtn');if(!btn)return;
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let dp=null;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const show=v=>{btn.hidden=!v||standalone()};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show(true)});
+ addEventListener('appinstalled',()=>{dp=null;show(false)});
+ if(ios&&!standalone())show(true);
+ const shareIco='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+ const plusIco='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-5px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+ const iosGuide=()=>{const L=window.NEO_LANG(),en=L==='en',ipad=/ipad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=!/CriOS|FxiOS|EdgiOS/i.test(navigator.userAgent);
+  const st=(n,t)=>`<li style="display:flex;gap:12px;align-items:flex-start;margin:12px 0"><b style="flex:0 0 32px;height:32px;border-radius:50%;background:var(--acc);color:#0a1c3a;display:grid;place-items:center">${n}</b><span style="padding-top:5px">${t}</span></li>`;
+  return `<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><img src="icons/apple-touch-icon.png" alt="" width="60" height="60" style="border-radius:14px"><div><b>NEOSIMBR</b><br><span class="note" style="margin:0">${en?'Install the app on your iPhone in 3 taps':'Instale o app no seu iPhone em 3 toques'}</span></div></div>
+  <ol style="list-style:none;padding:0;margin:8px 0">
+  ${st(1,en?`Tap <b>Share</b> ${shareIco} ${ipad?'at the top':'at the bottom of the screen'}${saf?'':' (in Chrome it is next to the address bar)'}.`:`Toque em <b>Compartilhar</b> ${shareIco} ${ipad?'no topo':'embaixo, no meio da tela'}${saf?'':' (no Chrome fica ao lado do endereço)'}.`)}
+  ${st(2,en?`Scroll down and tap <b>Add to Home Screen</b> ${plusIco}.`:`Role para baixo e toque em <b>Adicionar à Tela de Início</b> ${plusIco}.`)}
+  ${st(3,en?'Tap <b>Add</b> (top right). The NEOSIMBR icon appears on your home screen.':'Toque em <b>Adicionar</b> (no canto de cima). O ícone da NEOSIMBR aparece na tela inicial.')}
+  </ol><p class="note">${en?'Then open NEOSIMBR from the icon: it runs full screen like an app and keeps you signed in.':'Depois abra a NEOSIMBR pelo ícone: ela roda em tela cheia como um app e mantém você logado.'}</p>${ipad?'':'<div style="text-align:center;font-size:30px;margin-top:4px" aria-hidden="true">⬇️</div>'}`};
+ btn.addEventListener('click',async()=>{const L=window.NEO_LANG();if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;show(false);return}
+  if(ios){window.NEO_OPEND(L==='en'?'Install the NEOSIMBR app':'Instalar o app NEOSIMBR',iosGuide());return}
+  window.NEO_OPEND(L==='en'?'Install the NEOSIMBR app':'Instalar o app NEOSIMBR',`<p>${L==='en'?'Open your browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.':'Abra o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.'}</p>`)});
+})();
