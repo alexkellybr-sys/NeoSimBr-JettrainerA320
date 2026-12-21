@@ -1,0 +1,14 @@
+/* NEOSIMBR — vistas usadas na aula grátis (decolagem): E/WD da partida e sidestick. Cópia das vistas da aula 7. */
+(function(){
+const V=window.NOR_VIEWS;
+V.ewd={html:(s,H,L)=>{const e=n=>s['e'+n]||{};const cell=(n,k,u)=>{const v=e(n)[k];return `<td style="text-align:center;color:${v==null?'#555':'#2bff6a'};font-size:22px">${v==null?'XX':v}${u?'<small style="color:#22c8ec"> '+u+'</small>':''}</td>`};
+ const grey=n=>s['m'+n]==='ON'&&e(n).n2!=null&&e(n).n2<58;
+ return `<p class="note" style="margin:0 0 4px">E/WD — ${L==='en'?'engine start':'partida dos motores'}</p><div style="background:#05080b;border-radius:10px;padding:12px 14px;font-family:'Courier New',monospace;color:#e8edf1"><table style="width:100%;border-collapse:collapse"><tr><td></td><td style="text-align:center">ENG 1</td><td style="text-align:center">ENG 2</td></tr>
+ <tr data-id="ew-n1" class="sym" style="cursor:pointer;${H('ew-n1')?'outline:3px solid #ffd21f':''}"><td>N1 %</td>${cell(1,'n1')}${cell(2,'n1')}</tr>
+ <tr data-id="ew-egt" class="sym" style="cursor:pointer;${H('ew-egt')?'outline:3px solid #ffd21f':''}"><td>EGT °C</td>${cell(1,'egt')}${cell(2,'egt')}</tr>
+ <tr data-id="ew-n2" class="sym" style="cursor:pointer;${H('ew-n2')?'outline:3px solid #ffd21f':''}"><td>N2 %</td><td style="text-align:center;font-size:22px;background:${grey(1)?'#555':'none'};color:${e(1).n2==null?'#555':'#2bff6a'}">${e(1).n2??'XX'}</td><td style="text-align:center;font-size:22px;background:${grey(2)?'#555':'none'};color:${e(2).n2==null?'#555':'#2bff6a'}">${e(2).n2??'XX'}</td></tr>
+ <tr data-id="ew-ff" class="sym" style="cursor:pointer;${H('ew-ff')?'outline:3px solid #ffd21f':''}"><td>FF kg/h</td>${cell(1,'ff')}${cell(2,'ff')}</tr></table>
+ <div style="margin-top:10px;min-height:44px;color:#2bff6a">${(s.memo||[]).map(m=>`<div style="color:${m[1]||'#2bff6a'}">${m[0]}</div>`).join('')}</div>
+ ${s.ign?`<div style="color:#2bff6a">IGN ${s.ign}</div>`:''}${s.sv?`<div style="color:#2bff6a">START VALVE ${s.sv} OPEN</div>`:''}</div>`}};
+V.stick={extra:s=>{const k=s.lastfc;const tf=k==='fc-L'?'rotate(-12 510 330)':k==='fc-R'?'rotate(12 510 330)':k==='fc-U'?'translate(0 18)':k==='fc-D'?'translate(0 -22)':'';return `<image href="img/stick_grip.png" width="723" height="577" transform="${tf}"/>`},img:'stick_bg.jpg',w:723,h:577,cap:{pt:'Sidestick — verificação dos comandos',en:'Sidestick — flight control check'},maxw:420,items:[{id:'fc-U',type:'zone',x:420,y:0,w:180,h:90,lab:{pt:'cabrar total',en:'full aft'}},{id:'fc-D',type:'zone',x:420,y:330,w:180,h:90,lab:{pt:'picar total',en:'full fwd'}},{id:'fc-L',type:'zone',x:330,y:100,w:90,h:200,lab:{pt:'esquerda',en:'left'}},{id:'fc-R',type:'zone',x:600,y:100,w:90,h:200,lab:{pt:'direita',en:'right'}},{id:'fc-Y',type:'zone',x:20,y:380,w:250,h:150,lab:{pt:'pedais: leme total',en:'pedals: full rudder'}}]};
+})();

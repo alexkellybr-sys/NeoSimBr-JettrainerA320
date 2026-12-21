@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEOSIMBR — Sons de alerta (teste)</title>
+<style>
+body{margin:0;background:#07101f;color:#e8edf1;font:16px/1.45 Saira,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 6px}p.n{color:#9fb0c9;margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.c{background:#0f1c33;border:1px solid #1f3355;border-radius:12px;padding:14px}
+.c h2{font-size:17px;margin:0 0 2px}.c small{color:#9fb0c9;display:block;margin-bottom:10px}
+button{font:700 15px Saira,Arial;border-radius:8px;border:1px solid #33507d;background:#16294a;color:#fff;padding:9px 14px;cursor:pointer;min-height:42px}
+button.p{background:#ffd21f;color:#0a1c3a;border-color:#ffd21f}
+label{display:grid;grid-template-columns:90px 1fr 56px;align-items:center;gap:8px;font-size:13px;color:#cfd8df;margin-top:6px}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+textarea{width:100%;height:120px;background:#0b1426;color:#7CFC9A;border:1px solid #1f3355;border-radius:8px;font:12px Consolas,monospace;margin-top:8px}
+</style></head><body><main>
+<h1>Sons de alerta — teste NEOSIMBR</h1>
+<p class="n">Sons criados pela NEOSIMBR (sintetizados). Toque cada um, compare com o avião e ajuste os controles. Quando estiver igual, clique em <b>Copiar valores</b> e cole no chat.</p>
+<div class="row" style="margin-bottom:14px"><button id="stopall">■ Parar todos</button><button id="copy" class="p">Copiar valores</button></div>
+<div class="g" id="g"></div>
+<textarea id="out" readonly></textarea>
+</main>
+<script src="snd.js"></script>
+<script>
+const D=[
+ ['crc','MASTER WARNING — CRC','Chime contínuo repetitivo (alerta vermelho)',1,{f:[600,2400,10,'Hz'],rate:[0.15,1.2,0.01,'s'],dec:[0.1,1.5,0.01,'s'],vol:[0,1,0.01,'']}],
+ ['chime','MASTER CAUTION — single chime','Um toque (alerta âmbar)',0,{f:[600,2400,10,'Hz'],dec:[0.2,3,0.05,'s'],vol:[0,1,0.01,'']}],
+ ['cav','AP OFF — cavalry charge','Desligamento do piloto automático',0,{f:[200,700,1,'Hz'],step:[0.05,0.25,0.01,'s'],vol:[0,1,0.01,'']}],
+ ['click','A/THR OFF — triple click','Três cliques',0,{f:[800,5000,10,'Hz'],gap:[0.05,0.3,0.01,'s'],vol:[0,1,0.01,'']}],
+ ['cchord','ALTITUDE ALERT — C-chord','Acorde (aproximação/desvio de altitude)',0,{f:[300,900,1,'Hz'],dur:[0.5,3,0.05,'s'],vol:[0,1,0.01,'']}],
+ ['cricket','STALL — cricket + "STALL"','Grilo e voz sintética',1,{f:[1500,7000,10,'Hz'],rate:[0.1,0.6,0.01,'s'],vol:[0,1,0.01,'']}],
+ ['buzz','EMER CALL / MECH — buzzer','Buzina da cabine de comando',0,{f:[150,900,5,'Hz'],dur:[0.2,3,0.05,'s'],vol:[0,1,0.01,'']}],
+ ['horn','EVAC — buzina de evacuação','Contínua até HORN SHUT OFF',1,{f:[200,1000,5,'Hz'],on:[0.1,1.5,0.05,'s'],off:[0.05,1,0.05,'s'],vol:[0,1,0.01,'']}],
+ ['dingdong','Chamada da cabine — ding-dong','Alto-baixo (chamada de comissário)',0,{f1:[500,2000,10,'Hz'],f2:[400,1800,10,'Hz'],vol:[0,1,0.01,'']}]
+];
+const S=window.NEO_SND,g=document.getElementById('g');
+D.forEach(([k,t,d,loop,ctl])=>{const c=document.createElement('div');c.className='c';
+ c.innerHTML=`<h2>${t}</h2><small>${d}</small><div class="row"><button class="p" data-play="${k}">▶ Tocar</button>${loop?`<button data-stop="${k}">■ Parar</button>`:''}</div>`+Object.entries(ctl).map(([p,[a,b,s,u]])=>`<label>${p} ${u}<input type="range" min="${a}" max="${b}" step="${s}" value="${S.P[k][p]}" data-k="${k}" data-p="${p}"><span>${S.P[k][p]}</span></label>`).join('');g.appendChild(c)});
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.play)S.play(b.dataset.play);if(b.dataset.stop)S.stop(b.dataset.stop)});
+g.addEventListener('input',e=>{const r=e.target;if(!r.dataset.k)return;S.P[r.dataset.k][r.dataset.p]=+r.value;r.nextElementSibling.textContent=r.value;dump()});
+const dump=()=>document.getElementById('out').value=JSON.stringify(S.P);dump();
+document.getElementById('stopall').onclick=()=>S.stop();
+document.getElementById('copy').onclick=()=>{dump();const t=document.getElementById('out');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+</script></body></html>
