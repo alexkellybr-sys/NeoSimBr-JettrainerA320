@@ -168,11 +168,16 @@ const pkCarrossel=PK=>{const tr=$('#packs'),pv=$('#pk-prev'),nx=$('#pk-next'),po
  const cards=[...tr.children],passo=()=>{const c=cards[0];return c?c.getBoundingClientRect().width+18:320};
  const idx=()=>Math.round(tr.scrollLeft/passo());
  const upd=()=>{const i=idx(),max=tr.scrollWidth-tr.clientWidth-4;pv.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max;
-  const c=cards[Math.min(i,cards.length-1)];pos.textContent=`${Math.min(i+1,cards.length)} / ${cards.length}`;
-  const g=c&&c.dataset.g;gr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===g))};
+  const vis=Math.max(1,Math.round(tr.clientWidth/passo())),fim=tr.scrollLeft>=max;
+  const c=fim?cards[cards.length-1]:cards[Math.min(i,cards.length-1)];const a1=Math.min(i+1,cards.length),a2=Math.min(i+vis,cards.length);pos.textContent=`${a1===a2?a1:a1+'–'+a2} / ${cards.length}`;
+  const g=tr._g||(c&&c.dataset.g);gr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===g))};
  pv.onclick=()=>tr.scrollBy({left:-passo(),behavior:'smooth'});nx.onclick=()=>tr.scrollBy({left:passo(),behavior:'smooth'});
  const gs=[...new Set(PK.map(p=>p[3]))];gr.innerHTML=gs.map(g=>`<button data-g="${g}">${t(g)}</button>`).join('');
- gr.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=cards.findIndex(c=>c.dataset.g===b.dataset.g);if(k>=0)tr.scrollTo({left:k*passo(),behavior:'smooth'})});
+ gr.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=cards.findIndex(c=>c.dataset.g===b.dataset.g);if(k<0)return;tr._g=b.dataset.g;clearTimeout(tr._gt);tr._gt=setTimeout(()=>{tr._g=null},900);tr.scrollTo({left:k*passo(),behavior:'smooth'});upd()});
+ /* arrastar com o mouse (no celular já arrasta com o dedo) */
+ let ax=null,as=0,mov=0;tr.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('button,a,input,ul'))return;ax=e.clientX;as=tr.scrollLeft;mov=0;tr.classList.add('arr');tr.setPointerCapture(e.pointerId)};
+ tr.onpointermove=e=>{if(ax==null)return;const d=e.clientX-ax;mov=Math.max(mov,Math.abs(d));tr.scrollLeft=as-d};
+ tr.onpointerup=tr.onpointercancel=e=>{if(ax==null)return;ax=null;tr.classList.remove('arr');const k=Math.round(tr.scrollLeft/passo());tr.scrollTo({left:k*passo(),behavior:'smooth'})};
  tr.onscroll=()=>{clearTimeout(tr._t);tr._t=setTimeout(upd,60)};window.addEventListener('resize',upd);upd()};
 
 /* dialog */
