@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>/* endereço principal sem página: mostra a escolha do avião (Cessna 172 ou A320). Quem já está conectado, abriu pelo app ou veio por um link do A320 segue direto. */
-(function(){try{if(location.hash||/[?&]app=1/.test(location.search)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)return;var s=null;try{s=JSON.parse(localStorage.getItem('neosimbr-v1')||'null')}catch(e){}if(s&&s.tok)return;location.replace('c172/')}catch(e){}})();</script>
+<script>/* endereço principal: mostra sempre a escolha do avião (Cessna 172 ou A320), também para quem já está conectado. Só segue direto quem abriu pelo app instalado, veio da própria tela de escolha ou usou um link de uma página do A320 (#aluno, #pacotes, senha, aula grátis). */
+(function(){try{if(/[?&]app=1/.test(location.search)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)return;
+var n=(performance.getEntriesByType('navigation')[0]||{}).type,dentro=document.referrer.indexOf(location.origin+location.pathname.replace(/[^/]*$/,''))===0;
+if(!location.hash||(location.hash==='#inicio'&&n==='navigate'&&!dentro))location.replace('c172/')}catch(e){}})();</script>
 <meta name="theme-color" content="#0a1c3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
