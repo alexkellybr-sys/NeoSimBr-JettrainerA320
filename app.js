@@ -441,7 +441,7 @@ let packP=null;
 const loadPack=()=>{if(window.__packOK||!window.NEO_PACK)return Promise.resolve(true);if(packP)return packP;if(!S.tok)return Promise.resolve(false);
  packP=(async()=>{let k=S.pk;if(!k){const r=await api('pack');if(!r||!r.ok)throw new Error('pack');k=r.key;S.pk=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   const buf=new Uint8Array(await (await fetch(window.NEO_PACK)).arrayBuffer());
-  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);window.NEO_VOZ_KEY=key;
   let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))}catch(e){S.pk=null;throw e}
   const txt=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   for(const [n,code] of JSON.parse(txt)){await new Promise(res=>{const u=URL.createObjectURL(new Blob([code+'\n//# sourceURL='+n],{type:'text/javascript'}));const sc=document.createElement('script');sc.src=u;sc.onload=sc.onerror=()=>{URL.revokeObjectURL(u);res()};document.head.appendChild(sc)})}

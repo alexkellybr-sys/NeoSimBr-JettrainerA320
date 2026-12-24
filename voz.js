@@ -7,7 +7,15 @@ fetch('voz/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{MA
 const norm=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const fnv=s=>{let x=0x811c9dc5;for(const b of new TextEncoder().encode(s)){x^=b;x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)};
 const key=(lang,txt,papel)=>fnv(String(lang||'pt').slice(0,2).toLowerCase()+'|'+(papel||'')+'|'+norm(txt));
-const parar=()=>{if(aud){const a=aud;aud=null;try{a.pause();a.src=''}catch(e){}}};
+let ger=0;
+const parar=()=>{ger++;if(aud){const a=aud;aud=null;try{a.pause();if(a._blob)URL.revokeObjectURL(a.src);a.src=''}catch(e){}}};
+function tocar(src,u,blob){const a=new Audio(src);a._blob=blob;aud=a;
+ const fim=()=>{if(aud!==a)return;aud=null;if(blob)URL.revokeObjectURL(src);try{u.onend&&u.onend({type:'end',utterance:u})}catch(e){}};
+ const falha=()=>{if(aud!==a)return;aud=null;try{orig(u)}catch(e){}};
+ a.onended=fim;a.onerror=falha;
+ try{a.playbackRate=u.rate&&u.rate>0.5&&u.rate<2?u.rate:1}catch(e){}
+ const p=a.play();if(p&&p.catch)p.catch(falha);
+ setTimeout(()=>{try{u.onstart&&u.onstart({type:'start',utterance:u})}catch(e){}},0)}
 const V=window.NEO_VOZ={key,faltando:[],on:true,falando:()=>!!aud};
 S.speak=function(u){
  const papel=window.NEO_VOZ_PAPEL||'';window.NEO_VOZ_PAPEL='';
@@ -15,14 +23,15 @@ S.speak=function(u){
   if(V.on&&u&&MAN){
    const lang=u.lang||document.documentElement.lang||'pt';
    let f=MAN[key(lang,u.text,papel)];if(!f&&papel)f=MAN[key(lang,u.text,'')];
-   if(f){parar();const a=new Audio('voz/'+f);aud=a;
-    const fim=()=>{if(aud!==a)return;aud=null;try{u.onend&&u.onend({type:'end',utterance:u})}catch(e){}};
-    const falha=()=>{if(aud!==a)return;aud=null;try{orig(u)}catch(e){}};
-    a.onended=fim;a.onerror=falha;
-    try{a.playbackRate=u.rate&&u.rate>0.5&&u.rate<2?u.rate:1}catch(e){}
-    const p=a.play();if(p&&p.catch)p.catch(falha);
-    setTimeout(()=>{try{u.onstart&&u.onstart({type:'start',utterance:u})}catch(e){}},0);
-    return}
+   if(f&&/\.nsv$/.test(f)){
+    if(!window.NEO_VOZ_KEY)f=null;   /* áudio do curso pago: cifrado; sem a chave do aluno, usa a voz do navegador */
+    else{parar();const id=++ger;
+     fetch('voz/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},window.NEO_VOZ_KEY,new Uint8Array(b,12)))
+      .then(pt=>{if(id!==ger)return;tocar(URL.createObjectURL(new Blob([pt],{type:'audio/mpeg'})),u,true)})
+      .catch(()=>{if(id===ger){try{orig(u)}catch(e){}}});
+     return}
+   }
+   if(f){parar();++ger;tocar('voz/'+f,u,false);return}
    if(V.faltando.length<500)V.faltando.push({lang,papel,texto:norm(u.text)});
   }
  }catch(e){}
