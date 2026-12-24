@@ -6,7 +6,9 @@
 <script>/* endereço principal: mostra sempre a escolha do avião (Cessna 172 ou A320), também para quem já está conectado. Só segue direto quem abriu pelo app instalado, veio da própria tela de escolha ou usou um link de uma página do A320 (#aluno, #pacotes, senha, aula grátis). */
 (function(){try{if(/[?&]app=1/.test(location.search)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)return;
 var n=(performance.getEntriesByType('navigation')[0]||{}).type,dentro=document.referrer.indexOf(location.origin+location.pathname.replace(/[^/]*$/,''))===0;
-if(!location.hash||(location.hash==='#inicio'&&n==='navigate'&&!dentro))location.replace('c172/')}catch(e){}})();</script>
+if(!location.hash||(location.hash==='#inicio'&&n==='navigate'&&!dentro)){location.replace('c172/');return}
+/* o app do A320 vale só para index.html, para o app do Cessna (pasta c172) ser instalado separado */
+if(/\/$/.test(location.pathname))history.replaceState(history.state,'',location.pathname+'index.html'+location.search+location.hash)}catch(e){}})();</script>
 <meta name="theme-color" content="#0a1c3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
