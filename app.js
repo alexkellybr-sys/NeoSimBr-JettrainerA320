@@ -291,10 +291,12 @@ const distribute=()=>{Object.keys(S.asg).forEach(k=>{if(S.asg[k].st==='of')delet
   const cand=S.pairs.map(p=>{const n=need(p);if(n<=0||p.dec.includes(k)||mineK(p).some(z=>z.startsWith(day)))return null;return {p,sc:(p.pref===pd?100:0)+n*10-p.done}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
   if(cand.length)S.asg[k]={p:cand[0].p.id,st:'of'}});save();renderAgenda()};
 let tab='dupla';
+/* horários que o Cessna 172 já ocupou (vêm do servidor); a sessão do A320 dura 2 h */
+const c172De=k=>{const t=Date.parse(k.replace('|','T')+':00-03:00');return (S.c172||[]).find(z=>{const u=Date.parse(z.h+':00-03:00');return t<u+z.d*36e5&&u<t+72e5})};
 const renderAgenda=()=>{try{applyRole()}catch(e){}
  $('#tb-dupla').setAttribute('aria-selected',tab==='dupla');$('#tb-inst').setAttribute('aria-selected',tab==='inst');$('#ag-dupla').hidden=tab!=='dupla';$('#ag-inst').hidden=tab!=='inst';
  $('#pp').innerHTML=PER.map(o=>`<option value="${o}">${t(o)}</option>`).join('');
- $('#avt').innerHTML=`<tr><th>${t('day')}</th>${TIMES.map(tm=>`<th>${tm}</th>`).join('')}</tr>`+dayList.map(d=>{const k=dkey(d);return `<tr><th style="text-align:start">${dshort(d)}</th>${TIMES.map(tm=>{const sk=k+'|'+tm,as=S.asg[sk];return `<td><button data-av="${sk}" aria-pressed="${!!S.av[sk]}" class="${as?'as':''}">${as?'D'+as.p:S.av[sk]?t('free'):'—'}</button></td>`}).join('')}</tr>`}).join('');
+ $('#avt').innerHTML=`<tr><th>${t('day')}</th>${TIMES.map(tm=>`<th>${tm}</th>`).join('')}</tr>`+dayList.map(d=>{const k=dkey(d);return `<tr><th style="text-align:start">${dshort(d)}</th>${TIMES.map(tm=>{const sk=k+'|'+tm,as=S.asg[sk],cz=!as&&!S.av[sk]&&c172De(sk);if(cz)return `<td><button disabled title="${L==='en'?'Booked on the Cessna 172 schedule':'Marcado na agenda do Cessna 172'}" style="background:#b3261e;border-color:#b3261e;color:#fff;opacity:1">C172</button></td>`;return `<td><button data-av="${sk}" aria-pressed="${!!S.av[sk]}" class="${as?'as':''}">${as?'D'+as.p:S.av[sk]?t('free'):'—'}</button></td>`}).join('')}</tr>`}).join('');
  $('#pairs').innerHTML=`<tr><th>${t('crew')}</th><th>${t('st1')}</th><th>${t('st2')}</th><th>${t('period')}</th><th>${t('prog2')}</th><th></th></tr>`+S.pairs.map(p=>`<tr><td><b>D${p.id}</b></td><td>${esc(p.a)}</td><td>${esc(p.b)}</td><td><select data-pref="${p.id}" style="min-height:36px">${PER.map(o=>`<option value="${o}"${o===p.pref?' selected':''}>${t(o)}</option>`).join('')}</select></td><td>${unlN(p)}/${SSN()} · ${p.done}/${SSN()}</td><td><button data-rmp="${p.id}" style="min-height:36px">${t('remove')}</button></td></tr>`).join('');
  $('#per').value=S.per;$('#alt').checked=S.alt;
  const ks=Object.keys(S.asg).sort();
@@ -377,7 +379,7 @@ const PKS=['pk1','pk2','pk3','pk4','pk5','pk6','pk7','pk8','pk9','pk10'];
 const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('neosimbr:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p:'+s}};
 const genPw=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
 /* servidor: estado, gravação e atualização */
-const applyState=st=>{if(!st)return;setTimeout(()=>{try{loadPack()}catch(e){}},0);S.users=st.users||[];S.prog=st.prog||{};const ag=st.agenda||{};S.pairs=ag.pairs||[];S.av=ag.av||{};S.asg=ag.asg||{};S.per=ag.per||2;S.alt=ag.alt!==false;S.sheets=st.sheets||{};S.enrN=st.enrN||0;if(st.cfg)S.cfg=st.cfg;if(st.left!=null)S.left=st.left;S.sess=st.me;S._del=[];
+const applyState=st=>{if(!st)return;setTimeout(()=>{try{loadPack()}catch(e){}},0);S.users=st.users||[];S.prog=st.prog||{};const ag=st.agenda||{};S.pairs=ag.pairs||[];S.av=ag.av||{};S.asg=ag.asg||{};S.per=ag.per||2;S.alt=ag.alt!==false;S.sheets=st.sheets||{};S.c172=st.c172||[];S.enrN=st.enrN||0;if(st.cfg)S.cfg=st.cfg;if(st.left!=null)S.left=st.left;S.sess=st.me;S._del=[];
  const u=cur();if(u&&u.role==='aluno'&&u.pair)S.me=u.pair;else if(!pairBy(S.me))S.me=S.pairs[0]?S.pairs[0].id:0;
  sent=snap();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const part=()=>{const u=cur();if(!u)return{};const P={agenda:{pairs:S.pairs,av:S.av,asg:S.asg,per:S.per,alt:S.alt}};
