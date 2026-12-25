@@ -193,5 +193,8 @@ addEventListener('hashchange',()=>{if(dlg.open)dlg.close();ir();scrollTo(0,0)});
 /* quem chega de fora em #inicio (favorito, histórico) também começa pela escolha do avião */
 if(!DEMO&&location.hash==='#inicio'&&!/[?&]app=1/.test(location.search)&&!matchMedia('(display-mode: standalone)').matches&&navigator.standalone!==true&&(performance.getEntriesByType('navigation')[0]||{}).type==='navigate'&&!document.referrer.startsWith(location.origin))history.replaceState(null,'',location.pathname+'#entrada');
 if(/[?&]app=1/.test(location.search)&&!location.hash)history.replaceState(null,'',location.pathname+location.search+(TK?'#aluno':'#inicio'));
-ir();liga();
+/* link do QR: #piloto abre a página Pacotes já com o formulário do Piloto por um dia */
+const pil=location.hash==='#piloto';if(pil)history.replaceState(null,'',location.pathname+'#pacotes');
+ir();liga().then(()=>{if(pil&&location.hash==='#pacotes'&&vd(CF,'c5')&&!dlg.open)mat('c5')});
 }
+addEventListener('hashchange',()=>{if(location.hash==='#piloto'){location.hash='pacotes';setTimeout(()=>{if(vd(CF,'c5'))mat('c5')},300)}});
