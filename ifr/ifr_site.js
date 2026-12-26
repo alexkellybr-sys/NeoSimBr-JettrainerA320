@@ -41,7 +41,7 @@ const api=(a,d)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;ch
 const pega=()=>fetch('aulas.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{throw 'net'}),aes=(k,u)=>crypto.subtle.importKey('raw',k,'AES-GCM',false,[u]),de=(k,iv,d)=>crypto.subtle.decrypt({name:'AES-GCM',iv},k,d);
 const poe=(src,css)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no('nav');document.head.append(s)});
 const pronto=()=>!!(window.NOR_DATA&&window.NOR_NEO&&NOR_DATA.ifr1);
-const carrega=async(buf,chave)=>{if(pronto())return;let z;try{z=await de(await aes(chave,'decrypt'),new Uint8Array(buf,76,12),new Uint8Array(buf,88))}catch(k){throw 'chave'}
+const carrega=async(buf,chave)=>{if(pronto())return;let z;window.NEO_VOZ_KEY=await aes(chave,'decrypt');try{z=await de(await aes(chave,'decrypt'),new Uint8Array(buf,76,12),new Uint8Array(buf,88))}catch(k){throw 'chave'}
 const F=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()),U={},mk=(p,d,t)=>U[p]=URL.createObjectURL(new Blob([d],{type:t}));
 for(const p in F)if(F[p][0]==='b')mk(p,un(F[p][1]),F[p][2]);window.IFR_B=p=>U[p]||'';
 const tr=t=>t.replace(/(?:img|fonts)\/[\w\/-]+\.(?:png|jpg|webp|woff2)/g,p=>U[p]||p);
