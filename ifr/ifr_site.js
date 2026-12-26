@@ -16,7 +16,7 @@ const AU=[
 [['Espera e tipos de entrada','Holding and entries'],['Entrada direta, paralela e deslocada','Tempos e velocidades','Correção de vento na espera'],['Direct, parallel and offset entries','Timing and speeds','Wind correction in the hold']],
 [['Arco DME, reversões, ILS e circular','DME arc, reversals, ILS and circling'],['Arco DME e curvas de reversão','ILS e descida estável (CDFA)','Aproximação para circular'],['DME arc and course reversals','ILS and stabilised descent (CDFA)','Circling approach']],
 [['Análise de cartas','Chart analysis'],['ADC, AOC, SID, STAR, rota e IAC','Cartas oficiais, campo por campo','Como ler o formato Jeppesen'],['ADC, AOC, SID, STAR, en-route and IAC','Official charts, field by field','How to read the Jeppesen layout']],
-[['Meteorologia IFR','IFR weather'],['Gelo, CB e turbulência','METAR e TAF na decisão'],['Icing, CB and turbulence','METAR and TAF in decisions'],1],
+[['Meteorologia IFR','IFR weather'],['METAR, TAF e SIGMET na decisão','Nuvens em 3D, gelo, CB e turbulência','Nível de linha aérea: radar, jato e sistemas do Brasil'],['METAR, TAF and SIGMET in decisions','Clouds in 3D, icing, CB and turbulence','Airline level: radar, jet stream and Brazilian systems']],
 [['Planejamento IFR','IFR planning'],['As 12 etapas do planejamento','Um voo completo, do início ao fim'],['The 12 planning steps','A full flight from start to finish'],1],
 [['Varredura e painel parcial','Scan and partial panel'],['Técnica de voo por instrumentos','Voar com instrumentos em falha'],['Instrument flying technique','Flying with failed instruments'],1],
 [['Fatores humanos','Human factors'],['Hipóxia e ilusões','Desorientação espacial'],['Hypoxia and illusions','Spatial disorientation'],1]];
