@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>NEOSIMBR — Treinamento IFR, área restrita</title><meta name="theme-color" content="#0a1c3a"><link rel="icon" type="image/png" href="../c172/icons/icon-192.png">
+<title>NEOSIMBR — Treinamento IFR, área restrita</title><meta name="theme-color" content="#0a1c3a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IFR NEOSIMBR">
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../c172/base.css?v=1798134444"><link rel="stylesheet" href="../c172/c172_site.css?v=1798230600"></head><body>
-<header><div class="hd"><a class="brand" href="./"><img src="../c172/img/logo.png" alt=""><span><b>NEOSIMBR</b><small>Treinamento IFR</small></span></a><a class="troca" style="margin-inline-start:auto" href="./">Voltar ao curso</a></div></header>
+<header><div class="hd"><a class="brand" href="./"><img src="../c172/img/logo.png" alt=""><span><b>NEOSIMBR</b><small>Treinamento IFR</small></span></a><button type="button" id="instbtn" class="pri" style="margin-inline-start:auto" hidden>Instalar app</button><a class="troca" href="./">Voltar ao curso</a></div></header>
 <main class="band"><div class="wrap" style="max-width:520px"><h2>Área do aluno IFR</h2><p class="lead">Por enquanto só para a equipe NEOSIMBR. Os alunos entram quando as inscrições abrirem.</p>
 <form id="f" class="card"><label for="e">E-mail</label><input id="e" type="email" required autocomplete="username"><label for="s">Senha</label><input id="s" type="password" required autocomplete="current-password"><button class="pri" id="b" style="width:100%;margin-top:16px">Entrar</button><p class="note" style="margin:10px 0 0">É a mesma conta do Cessna 172 e do A320.</p></form>
 <p id="m" aria-live="polite" style="min-height:1.6em"></p>
@@ -30,4 +30,5 @@ $('g').onsubmit=async v=>{v.preventDefault();dis(true);diz('Abrindo as aulas…'
 (async()=>{po(localStorage,KR,'');const r=le(sessionStorage,KR),t=le(localStorage,KT);if(!r&&!t)return;dis(true);diz('Abrindo as aulas…');if(r)try{return await abre(await pega(),un(r))}catch(e){po(sessionStorage,KR,'')}
  if(t)try{return await comToken(t)}catch(e){if(e==='net')return erro(e)}diz('');dis(false)})();
 })();
-</script></body></html>
+</script><dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button type="button" id="dx" aria-label="Fechar">✕</button></div><div class="db" id="dbody"></div></dialog><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+ "id": "/NeoSimBr-JettrainerA320/ifr/",
+ "name": "NEOSIMBR — Treinamento IFR",
+ "short_name": "IFR NEOSIMBR",
+ "description": "Treinamento de voo por instrumentos da NEOSIMBR",
+ "lang": "pt-BR",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0a1c3a",
+ "theme_color": "#0a1c3a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
