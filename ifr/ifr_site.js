@@ -19,7 +19,7 @@ const AU=[
 [['Meteorologia IFR','IFR weather'],['METAR, TAF e SIGMET na decisão','Nuvens em 3D, gelo, CB e turbulência','Nível de linha aérea: radar, jato e sistemas do Brasil'],['METAR, TAF and SIGMET in decisions','Clouds in 3D, icing, CB and turbulence','Airline level: radar, jet stream and Brazilian systems']],
 [['Planejamento IFR','IFR planning'],['As 12 etapas, NOTAM, rota e nível','Peso, planilha e combustível','Plano de voo e OFP do A320','Um voo completo, do início ao fim'],['The 12 steps, NOTAM, route and level','Weight, log and fuel','Flight plan and A320 OFP','A full flight from start to finish']],
 [['Varredura e painel parcial','Scan and partial panel'],['Painel do C172 que você voa na aula','Panes de vácuo, pitot e estática','Curva no relógio e atitudes anormais','G1000 e A320: velocidade não confiável'],['A C172 panel you fly in the lesson','Vacuum, pitot and static failures','Timed turns and unusual attitudes','G1000 and A320: unreliable speed']],
-[['Fatores humanos','Human factors'],['Hipóxia e ilusões','Desorientação espacial'],['Hypoxia and illusions','Spatial disorientation'],1]];
+[['Fatores humanos','Human factors'],['Ouvido interno: o que o corpo sente e o que é real','Hipóxia e descompressão no jato','Ilusões da pista à noite','Fadiga, decisão, susto e CRM'],['Inner ear: what the body feels and what is real','Hypoxia and jet decompression','Night runway illusions','Fatigue, decisions, startle and CRM']]];
 const PRON=AU.filter(a=>!a[3]).length;
 /* v: valor; h: tabela de horas. Valores aprovados pela NEOSIMBR em 26/12/2026 */
 const PK=[
