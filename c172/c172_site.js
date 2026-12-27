@@ -48,7 +48,7 @@ const erro=k=>x({closed:['As inscrições ainda não estão abertas.','Enrolment
 /* faz uma ação e redesenha com o que o servidor devolveu; quieto=1: quem chamou mostra o erro */
 let OC=0,SQN=0;const act=async(a,d,b,quieto)=>{if(b)b.disabled=true;OC++;SQN++;const z=await api(a,d).finally(()=>OC--);if(b&&b.isConnected)b.disabled=false;if(z.ok&&z.state){S=z.state;if(S.cfg)CF={...CF,...S.cfg};if(S.left!==undefined)LEFT=S.left;ir();return z}ERR=erro(z.err);if(z.err==='outro')saiu();else if(z.err==='auth'){poe('');S=null;ir()}else if(!quieto)abre(e('Atenção','Attention'),`<p>${ERR}</p>`);return null};
 /* aulas protegidas: chegam cifradas (aulas.bin) e só abrem com a chave que o motor entrega a quem tem acesso */
-let PG=null;const pega=()=>LOC||window.NOR_DATA&&NOR_DATA.asas4?Promise.resolve():PG=PG||(async()=>{const[z,b]=await Promise.all([api('c_pack'),fetch('aulas.bin?v=1798356963').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()})]);if(!z.ok)throw 0;const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(z.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);window.NEO_VOZ_KEY=k;const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));for(const j of JSON.parse(t)){const c=document.createElement('script');c.textContent=j;document.head.append(c);c.remove()}if(!window.NOR_DATA||!NOR_DATA.asas4)throw 0})().catch(z=>{PG=null;throw z});
+let PG=null;const pega=()=>LOC||window.NOR_DATA&&NOR_DATA.asas4?Promise.resolve():PG=PG||(async()=>{const[z,b]=await Promise.all([api('c_pack'),fetch('aulas.bin?v=1798391584').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()})]);if(!z.ok)throw 0;const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(z.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);window.NEO_VOZ_KEY=k;const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));for(const j of JSON.parse(t)){const c=document.createElement('script');c.textContent=j;document.head.append(c);c.remove()}if(!window.NOR_DATA||!NOR_DATA.asas4)throw 0})().catch(z=>{PG=null;throw z});
 const liga=async()=>{const z=await api('c_pub');if(z.ok){CF={...z.cfg};LEFT=z.left}if(TK){const y=await api('c_state');if(y.ok)S=y.state;else if(y.err==='outro'){ir();return saiu()}else if(y.err==='auth')poe('')}ir()};
 /* ----- quiz: sorteia 10, 80% aprova, explica; quem decide é o servidor ----- */
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[a[i],a[r]]=[a[r],a[i]]}return a};
@@ -225,12 +225,12 @@ addEventListener('hashchange',()=>{if(dlg.open)dlg.close();ir();scrollTo(0,0)});
 /* quem chega de fora em #inicio (favorito, histórico) também começa pela escolha do avião */
 if(!DEMO&&location.hash==='#inicio'&&!/[?&]app=1/.test(location.search)&&!matchMedia('(display-mode: standalone)').matches&&navigator.standalone!==true&&(performance.getEntriesByType('navigation')[0]||{}).type==='navigate'&&!document.referrer.startsWith(location.origin))history.replaceState(null,'',location.pathname+'#entrada');
 if(/[?&]app=1/.test(location.search)&&!location.hash)history.replaceState(null,'',location.pathname+location.search+(TK?'#aluno':'#inicio'));
-/* link do QR: #piloto abre a página Pacotes já com o formulário do Piloto por um dia */
-const pil=location.hash==='#piloto';if(pil)history.replaceState(null,'',location.pathname+'#pacotes');
-ir();liga().then(()=>{if(pil&&location.hash==='#pacotes'&&vd(CF,'c5')&&!dlg.open)mat('c5')});
+/* links diretos de compra: abrem a página Pacotes já com o formulário (#piloto é o do QR) */
+const DL={'#piloto':'c5','#teoria':'c1','#completo':'c2'},pil=DL[location.hash];if(pil)history.replaceState(null,'',location.pathname+'#pacotes');
+ir();liga().then(()=>{if(pil&&location.hash==='#pacotes'&&vd(CF,pil)&&!dlg.open)mat(pil)});
 /* aluno com a sessão aberta: confere se a conta entrou em outro aparelho */
 if(!LOC){const vv=async()=>{if(!TK||!S||S.role!=='aluno'||!S.me.teo||document.hidden||OC)return;const t=TK,z=await api('c_vivo');if(z.err==='outro'&&t===TK)saiu()};setInterval(vv,45000);document.addEventListener('visibilitychange',vv)}
 /* painel do instrutor e do administrador: busca novidades sozinho */
 if(!LOC){const nov=async()=>{if(!TK||!S||S.role==='aluno'||document.hidden||dlg.open||OC||!/^#(aluno|admin)$/.test(location.hash)||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))return;const n=SQN,z=await api('c_state');if(z.ok&&S&&n===SQN&&!OC&&!dlg.open&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)&&JSON.stringify(z.state)!==JSON.stringify(S)){S=z.state;if(S.cfg)CF={...CF,...S.cfg};ir()}};setInterval(nov,25000);document.addEventListener('visibilitychange',nov)}
-addEventListener('hashchange',()=>{if(location.hash==='#piloto'){location.hash='pacotes';setTimeout(()=>{if(vd(CF,'c5'))mat('c5')},300)}});
+addEventListener('hashchange',()=>{const k=DL[location.hash];if(k){location.hash='pacotes';setTimeout(()=>{if(vd(CF,k))mat(k)},300)}});
 }
