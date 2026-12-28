@@ -32,7 +32,7 @@ const acena=(o,ms=1800)=>{o.ac0=performance.now();o.ac=o.ac0+ms;liga()},fala=(o,
 /* ---------- cursos (nomes iguais aos das páginas) ---------- */
 const PG={c:'#pacotes',i:B+'../ifr/#pacotes',a:B+'../index.html#pacotes'},CN={c:['Cessna 172 visual','Cessna 172 visual'],i:['Treinamento IFR','IFR training'],a:['Airbus A320','Airbus A320']};
 const P={
-c1:['c',['Teoria online','Online theory'],[['4 aulas interativas com o Cessna 172 em 3D','Acesso por 12 meses','1 encontro ao vivo por semana, durante 3 meses','Certificado da teoria'],['4 interactive lessons with a 3D Cessna 172','12 months of access','1 live meeting a week for 3 months','Theory certificate']]],
+c1:['c',['Teoria online','Online theory'],[['5 aulas interativas com o Cessna 172 em 3D','Acesso por 12 meses','1 encontro ao vivo por semana, durante 3 meses','Certificado da teoria'],['5 interactive lessons with a 3D Cessna 172','12 months of access','1 live meeting a week for 3 months','Theory certificate']]],
 c2:['c',['Minhas Primeiras Asas completo','My First Wings, complete'],[['Tudo da Teoria online','15 horas no simulador Cessna 172 com instrutor','Certificado com a prática'],['Everything in Online theory','15 hours in the Cessna 172 simulator with an instructor','Certificate including practice']]],
 c3:['c',['Horas de instrução','Instruction hours'],[['Teoria com instrutor e prática no simulador','Sessão de 2 horas'],['Theory with an instructor and simulator practice','2-hour session']],['sessão de 2 h','2 h session']],
 c4:['c',['Horas livres com instrutor','Free hours with instructor'],[['Voe no seu ritmo, com instrutor ao lado'],['Fly at your own pace with an instructor beside you']],['por hora','per hour']],
