@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEOSIMBR — Vídeos</title><meta name="theme-color" content="#0a1c3a"><link rel="icon" type="image/png" href="../c172/icons/icon-192.png">
-<meta name="description" content="Vídeos da NEOSIMBR: cursos, simuladores e quem já voou com a gente.">
+<meta name="robots" content="noindex"><meta name="description" content="Vídeos da NEOSIMBR: cursos, simuladores e quem já voou com a gente.">
 <meta property="og:title" content="Vídeos da NEOSIMBR"><meta property="og:image" content="https://neosimbr.com/c172/img/c172_voo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../c172/base.css?v=1798134444"><link rel="stylesheet" href="../c172/c172_site.css?v=1798488000">
+<link rel="stylesheet" href="../c172/base.css?v=1798134444"><link rel="stylesheet" href="../c172/c172_site.css?v=1798489200">
 <style>
 .top{padding-bottom:0}.top p{color:var(--mut);font-size:18px;max-width:38em;margin:10px 0 0}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.fil[hidden]{display:none}.fil button[aria-pressed=true]{background:var(--yl);color:#0a1c3a;border-color:var(--yl)}
@@ -17,22 +17,23 @@
 .ins{position:relative;text-decoration:none}.ins span{position:absolute;inset:auto 14px 14px;background:var(--yl);color:#0a1c3a;font-weight:700;border-radius:10px;padding:12px;text-align:center}
 .bt{display:inline-block;margin-top:16px;color:var(--yl);font-weight:600;border:1px solid #4a6a9e;border-radius:10px;padding:11px 16px;text-decoration:none}
 .um{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.um small{margin:0}.um h3{font-size:clamp(28px,3.6vw,42px);margin:6px 0 12px}.um p{font-size:18px;max-width:32em}
+.rev{background:#3a2d07;color:#ffe3a3;padding:12px max(5vw,16px)}.rev a{color:var(--yl);margin-inline-start:12px;font-weight:600;white-space:nowrap}.rv{padding:0;min-height:0;cursor:pointer;background-size:cover!important}.nr{background:var(--yl);color:#0a1c3a;border-radius:6px;padding:2px 8px;margin-inline-end:6px}
 .fim{background:var(--navy);border-block:1px solid #1d3866}.fim .row{justify-content:space-between}.fim p{margin:6px 0 0;color:#dfe9f7}.zap{background:#1fa855;color:#fff;font-weight:700;border-radius:10px;padding:13px 20px;text-decoration:none}
 @media(max-width:700px){.um{grid-template-columns:1fr}.vd.h{grid-column:auto}}
 </style></head><body>
 <header><div class="hd"><a class="brand" href="../c172/#entrada"><img src="../c172/img/logo.png" alt=""><span><b>NEOSIMBR</b><small data-t="v"></small></span></a>
 <nav aria-label="Menu"><a href="../c172/#inicio">VFR Trainer</a><a href="../ifr/" data-t="i"></a><a href="../index.html#inicio">Airbus A320</a><a href="./" aria-current="page" data-t="v"></a></nav>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div></div></header>
-<main><div class="band top"><div class="wrap"><h1 data-t="h"></h1><p data-t="p"></p><div class="fil" id="fil" role="group" hidden></div></div></div><div id="v"></div>
+<main><div id="rev" class="rev" hidden></div><div class="band top"><div class="wrap"><h1 data-t="h"></h1><p data-t="p"></p><div class="fil" id="fil" role="group" hidden></div></div></div><div id="v"></div>
 <div class="band fim"><div class="wrap row"><div><h2 data-t="f"></h2><p data-t="fp"></p></div><a class="zap" id="zap" target="_blank" rel="noopener" data-t="z"></a></div></div></main>
 <footer class="band"><div class="wrap"><p style="margin:0">NEOSIMBR · CNPJ 61.449.958/0001-59<br>Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, CEP 61774-120<br>WhatsApp: <a href="https://wa.me/5585996597760" target="_blank" rel="noopener" style="color:#2fd47a;font-weight:600">+55 85 99659-7760</a></p></div></footer>
-<script src="lista.js?v=1"></script><script>
-(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];let L=/[?&]l=en/.test(location.search)?'en':'pt',F='';const x=a=>a[L==='en'?1:0];
+<script src="lista.js?v=2"></script><script>
+(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];const REV=location.hash==='#revisar';if(!REV&&!window.VIDEOS_NO_AR){location.replace('../c172/#entrada');return}let L=/[?&]l=en/.test(location.search)?'en':'pt',F='';const x=a=>a[L==='en'?1:0];
 const T={v:['Vídeos','Videos'],i:['Treinamento IFR','IFR training'],h:['Vídeos da NEOSIMBR','NEOSIMBR videos'],p:['Veja como são os cursos e os simuladores antes de escolher o seu.','See what the courses and simulators are like before choosing yours.'],f:['Quer voar com a gente?','Want to fly with us?'],fp:['Tire suas dúvidas com a equipe.','Ask our team anything.'],z:['Falar no WhatsApp','Chat on WhatsApp']};
 const S={dep:['Quem já voou com a gente','People who flew with us'],cur:['Conheça os cursos','Meet the courses'],sim:['Por dentro do simulador','Inside the simulator']};
 const C={c172:['Cessna 172','../c172/#inicio'],ifr:['IFR','../ifr/'],a320:['Airbus A320','../index.html#inicio']};
-const mid=q=>q.v?`<video controls playsinline preload="none" controlslist="nodownload" poster="capas/${q.capa}" src="v/${q.v}" aria-label="${x(q.t)}"></video>`:`<a class="ins" href="${q.insta}" target="_blank" rel="noopener" style="background-image:url(capas/${q.capa})"><span>${x(['Ver no Instagram','Watch on Instagram'])}</span></a>`;
-const tx=q=>`<small>${C[q.curso][0]}${q.seg?` · ${Math.floor(q.seg/60)}:${String(q.seg%60).padStart(2,'0')}`:''}</small><h3>${x(q.t)}</h3><p>${x(q.d)}</p>`;
+const mid=q=>q.r?`<button type="button" class="ins rv" data-r="${q.r}" style="background-image:url(${q.capa})"><span>▶ ${x(['Assistir','Watch'])}</span></button>`:q.v?`<video controls playsinline preload="none" controlslist="nodownload" poster="capas/${q.capa}" src="v/${q.v}" aria-label="${x(q.t)}"></video>`:`<a class="ins" href="${q.insta}" target="_blank" rel="noopener" style="background-image:url(capas/${q.capa})"><span>${x(['Ver no Instagram','Watch on Instagram'])}</span></a>`;
+const tx=q=>`<small>${REV?`<b class="nr">${x(['Vídeo','Video'])} ${VIDEOS.indexOf(q)+1}</b> `:''}${C[q.curso][0]}${q.seg?` · ${Math.floor(q.seg/60)}:${String(q.seg%60).padStart(2,'0')}`:''}</small><h3>${x(q.t)}</h3><p>${x(q.d)}</p>`;
 const bt=q=>q.sec==='cur'?`<a class="bt" href="${C[q.curso][1]}">${x(['Conhecer o curso','See the course'])}</a>`:'';
 const pinta=()=>{document.documentElement.lang=L==='en'?'en':'pt-BR';$$('[data-t]').forEach(q=>q.textContent=x(T[q.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
 $('#zap').href='https://wa.me/5585996597760?text='+encodeURIComponent(x(['Olá! Vi os vídeos no site da NEOSIMBR e quero saber mais.','Hello! I watched the videos on the NEOSIMBR website and would like to know more.']));
@@ -40,5 +41,13 @@ const cs=Object.keys(C).filter(c=>VIDEOS.some(q=>q.curso===c));$('#fil').hidden=
 $('#v').innerHTML=Object.keys(S).map(s=>{const l=VIDEOS.filter(q=>q.sec===s&&(!F||q.curso===F));return!l.length?'':`<section class="band sec"><div class="wrap"><h2>${x(S[s])}</h2>${l.length===1&&!l[0].h?`<div class="um"><div class="vd">${mid(l[0])}</div><div class="vd">${tx(l[0])}${bt(l[0])}</div></div>`:`<div class="gr">${l.map(q=>`<article class="vd${q.h?' h':''}">${mid(q)}${tx(q)}${bt(q)}</article>`).join('')}</div>`}</div></section>`}).join('')};
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lang],[data-f]');if(!b)return;if(b.dataset.lang)L=b.dataset.lang;else F=b.dataset.f;pinta()});
 /* um vídeo por vez */
-document.addEventListener('play',ev=>$$('video').forEach(v=>v!==ev.target&&v.pause()),true);pinta()})();
+document.addEventListener('play',ev=>$$('video').forEach(v=>v!==ev.target&&v.pause()),true);
+/* revisão do Admin: lista e vídeos cifrados; a chave só vem do servidor para a equipe */
+const API='https://script.google.com/macros/s/AKfycbwBTmedXNBG3piGRuWwrvaEiVK1ni9eyb60NkhwGxA0FQ99vL8FE1zj7bIKktTJ4cr7/exec';let K=null;const pd=async(a,t)=>(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a,token:t})})).json(),le=k=>{try{return localStorage.getItem(k)||''}catch(z){return''}};
+const abre=async n=>{const r=await fetch('rev/'+n,{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},K,new Uint8Array(b,12))};
+const aviso=(t,b='')=>{const d=$('#rev');d.hidden=false;d.innerHTML=`<div class="wrap"><b>${t}</b>${b}</div>`};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.rv');if(!b||b.disabled)return;b.disabled=true;b.firstChild.textContent=x(['Abrindo…','Opening…']);try{const q=VIDEOS.find(z=>z.r===b.dataset.r),u=q.u||(q.u=URL.createObjectURL(new Blob([await abre(q.r)],{type:'video/mp4'}))),v=document.createElement('video');v.controls=true;v.playsInline=true;v.poster=q.capa;v.src=u;v.setAttribute('aria-label',x(q.t));b.replaceWith(v);v.play().catch(()=>{})}catch(z){b.disabled=false;b.firstChild.textContent=x(['Não abriu. Tocar de novo','Failed. Tap again'])}});
+if(!REV)pinta();else{const F0=VIDEOS.slice();VIDEOS.length=0;pinta();aviso(x(['Abrindo a revisão…','Opening the review…']));(async()=>{let ok=0;for(const k of ['neosimbr-c172-sessao','neosimbr-ifr-sessao']){const t=le(k);if(!t)continue;const s=await pd('i_state',t);if(!s.ok||!s.state||s.state.role!=='admin')continue;const z=await pd('i_pack',t);if(!z.ok)continue;K=await crypto.subtle.importKey('raw',Uint8Array.from(atob(z.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);ok=1;break}
+if(!ok)return aviso(x(['Só o administrador vê esta página.','Only the administrator can see this page.']),` <a href="../c172/#aluno">${x(['Entrar','Sign in'])}</a>`);
+VIDEOS.push(...F0,...JSON.parse(new TextDecoder().decode(await abre('lista.nsv'))));const o=Object.keys(S);VIDEOS.sort((a,b)=>o.indexOf(a.sec)-o.indexOf(b.sec));pinta();aviso(x(['Revisão: só você vê esta página. Ela ainda não está no site.','Review: only you can see this page. It is not on the site yet.']),` <a href="../c172/#admin">${x(['Voltar ao Admin','Back to Admin'])}</a>`)})().catch(()=>aviso(x(['Não consegui abrir. Verifique a internet e atualize a página.','Could not open. Check your connection and refresh.'])))}})();
 </script></body></html>
