@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEOSIMBR — Vídeos</title><meta name="theme-color" content="#0a1c3a"><link rel="icon" type="image/png" href="../c172/icons/icon-192.png">
+<meta name="description" content="Vídeos da NEOSIMBR: cursos, simuladores e quem já voou com a gente.">
+<meta property="og:title" content="Vídeos da NEOSIMBR"><meta property="og:image" content="https://neosimbr.com/c172/img/c172_voo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../c172/base.css?v=1798134444"><link rel="stylesheet" href="../c172/c172_site.css?v=1798488000">
+<style>
+.top{padding-bottom:0}.top p{color:var(--mut);font-size:18px;max-width:38em;margin:10px 0 0}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.fil[hidden]{display:none}.fil button[aria-pressed=true]{background:var(--yl);color:#0a1c3a;border-color:var(--yl)}
+.sec{padding-block:clamp(26px,3.4vw,44px)}.sec h2{margin-bottom:18px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.vd{margin:0}.vd video,.vd .ins{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:#050d19 center/cover;border:1px solid var(--line);object-fit:contain}
+.vd.h{grid-column:span 2}.vd.h video,.vd.h .ins{aspect-ratio:16/9}
+.vd h3{font-size:21px;margin:14px 0 4px}.vd p{margin:0;color:var(--mut)}.vd small{color:var(--yl);font-weight:600;display:block;margin-top:12px}
+.vd small+h3{margin-top:2px}
+.ins{position:relative;text-decoration:none}.ins span{position:absolute;inset:auto 14px 14px;background:var(--yl);color:#0a1c3a;font-weight:700;border-radius:10px;padding:12px;text-align:center}
+.bt{display:inline-block;margin-top:16px;color:var(--yl);font-weight:600;border:1px solid #4a6a9e;border-radius:10px;padding:11px 16px;text-decoration:none}
+.um{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.um small{margin:0}.um h3{font-size:clamp(28px,3.6vw,42px);margin:6px 0 12px}.um p{font-size:18px;max-width:32em}
+.fim{background:var(--navy);border-block:1px solid #1d3866}.fim .row{justify-content:space-between}.fim p{margin:6px 0 0;color:#dfe9f7}.zap{background:#1fa855;color:#fff;font-weight:700;border-radius:10px;padding:13px 20px;text-decoration:none}
+@media(max-width:700px){.um{grid-template-columns:1fr}.vd.h{grid-column:auto}}
+</style></head><body>
+<header><div class="hd"><a class="brand" href="../c172/#entrada"><img src="../c172/img/logo.png" alt=""><span><b>NEOSIMBR</b><small data-t="v"></small></span></a>
+<nav aria-label="Menu"><a href="../c172/#inicio">VFR Trainer</a><a href="../ifr/" data-t="i"></a><a href="../index.html#inicio">Airbus A320</a><a href="./" aria-current="page" data-t="v"></a></nav>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div></div></header>
+<main><div class="band top"><div class="wrap"><h1 data-t="h"></h1><p data-t="p"></p><div class="fil" id="fil" role="group" hidden></div></div></div><div id="v"></div>
+<div class="band fim"><div class="wrap row"><div><h2 data-t="f"></h2><p data-t="fp"></p></div><a class="zap" id="zap" target="_blank" rel="noopener" data-t="z"></a></div></div></main>
+<footer class="band"><div class="wrap"><p style="margin:0">NEOSIMBR · CNPJ 61.449.958/0001-59<br>Av. Manoel Mavignier, 5206 - Precabura, Eusébio - CE, CEP 61774-120<br>WhatsApp: <a href="https://wa.me/5585996597760" target="_blank" rel="noopener" style="color:#2fd47a;font-weight:600">+55 85 99659-7760</a></p></div></footer>
+<script src="lista.js?v=1"></script><script>
+(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];let L=/[?&]l=en/.test(location.search)?'en':'pt',F='';const x=a=>a[L==='en'?1:0];
+const T={v:['Vídeos','Videos'],i:['Treinamento IFR','IFR training'],h:['Vídeos da NEOSIMBR','NEOSIMBR videos'],p:['Veja como são os cursos e os simuladores antes de escolher o seu.','See what the courses and simulators are like before choosing yours.'],f:['Quer voar com a gente?','Want to fly with us?'],fp:['Tire suas dúvidas com a equipe.','Ask our team anything.'],z:['Falar no WhatsApp','Chat on WhatsApp']};
+const S={dep:['Quem já voou com a gente','People who flew with us'],cur:['Conheça os cursos','Meet the courses'],sim:['Por dentro do simulador','Inside the simulator']};
+const C={c172:['Cessna 172','../c172/#inicio'],ifr:['IFR','../ifr/'],a320:['Airbus A320','../index.html#inicio']};
+const mid=q=>q.v?`<video controls playsinline preload="none" controlslist="nodownload" poster="capas/${q.capa}" src="v/${q.v}" aria-label="${x(q.t)}"></video>`:`<a class="ins" href="${q.insta}" target="_blank" rel="noopener" style="background-image:url(capas/${q.capa})"><span>${x(['Ver no Instagram','Watch on Instagram'])}</span></a>`;
+const tx=q=>`<small>${C[q.curso][0]}${q.seg?` · ${Math.floor(q.seg/60)}:${String(q.seg%60).padStart(2,'0')}`:''}</small><h3>${x(q.t)}</h3><p>${x(q.d)}</p>`;
+const bt=q=>q.sec==='cur'?`<a class="bt" href="${C[q.curso][1]}">${x(['Conhecer o curso','See the course'])}</a>`:'';
+const pinta=()=>{document.documentElement.lang=L==='en'?'en':'pt-BR';$$('[data-t]').forEach(q=>q.textContent=x(T[q.dataset.t]));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+$('#zap').href='https://wa.me/5585996597760?text='+encodeURIComponent(x(['Olá! Vi os vídeos no site da NEOSIMBR e quero saber mais.','Hello! I watched the videos on the NEOSIMBR website and would like to know more.']));
+const cs=Object.keys(C).filter(c=>VIDEOS.some(q=>q.curso===c));$('#fil').hidden=cs.length<2;$('#fil').innerHTML=['',...cs].map(c=>`<button type="button" data-f="${c}" aria-pressed="${c===F}">${c?C[c][0]:x(['Todos','All'])}</button>`).join('');
+$('#v').innerHTML=Object.keys(S).map(s=>{const l=VIDEOS.filter(q=>q.sec===s&&(!F||q.curso===F));return!l.length?'':`<section class="band sec"><div class="wrap"><h2>${x(S[s])}</h2>${l.length===1&&!l[0].h?`<div class="um"><div class="vd">${mid(l[0])}</div><div class="vd">${tx(l[0])}${bt(l[0])}</div></div>`:`<div class="gr">${l.map(q=>`<article class="vd${q.h?' h':''}">${mid(q)}${tx(q)}${bt(q)}</article>`).join('')}</div>`}</div></section>`}).join('')};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lang],[data-f]');if(!b)return;if(b.dataset.lang)L=b.dataset.lang;else F=b.dataset.f;pinta()});
+/* um vídeo por vez */
+document.addEventListener('play',ev=>$$('video').forEach(v=>v!==ev.target&&v.pause()),true);pinta()})();
+</script></body></html>

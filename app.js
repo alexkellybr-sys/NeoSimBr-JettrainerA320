@@ -47,7 +47,7 @@ const curName=()=>cur()?cur().name:(S.name||'');
 const x=o=>o?(o[L]??o.pt):'';
 
 const T={
-skip:['Pular','Skip'],nav1:['Início','Home'],nav2:['O curso','The course'],nav3:['Pacotes','Packages'],nav4:['Agenda do simulador','Simulator schedule'],nav5:['Área do aluno','Student area'],
+skip:['Pular','Skip'],nav1:['Início','Home'],nav2:['O curso','The course'],navv:['Vídeos','Videos'],nav3:['Pacotes','Packages'],nav4:['Agenda do simulador','Simulator schedule'],nav5:['Área do aluno','Student area'],
 h1:['Treinamento A320 MCC no simulador JetTrainer','A320 MCC training in the JetTrainer simulator'],
 hp:['Teoria online no seu ritmo e prática em dupla PF/PM no cockpit A320 do JetTrainer, intercaladas do começo ao fim.','Online theory at your own pace and PF/PM crew practice in the JetTrainer A320 cockpit, interleaved from start to finish.'],
 cta1:['Quero me matricular','Enroll now'],cta2:['Ver o programa','See the syllabus'],
