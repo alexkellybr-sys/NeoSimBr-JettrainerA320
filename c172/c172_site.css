@@ -74,3 +74,4 @@ textarea{font:inherit;width:100%;background:var(--bg);color:var(--ink);border:1p
 @media(max-width:480px){#festa .fbl{padding:16px 14px 18px}#festa .fau button{font-size:15px}#fav{width:88vw}}
 #qr.bo{margin:0 0 16px;border:2px solid #4c86e8;background:#12305f;border-radius:14px;padding:16px 18px}#qr.bo b{display:block;font-size:22px;color:#ffd21f}
 @media(max-height:560px) and (orientation:landscape){#festa .fin{flex-direction:row;padding:10px 14px}#fav{width:36vw}#festa .fbl{padding:12px 16px;max-width:54vw}#festa h2{font-size:24px}#festa p{font-size:15.5px}#festa .fau{margin-top:10px}#festa .fau button{padding:6px 4px;font-size:15px}#festa .fau span{font-size:18px}#festa .fbl .row{margin-top:9px!important}}
+@media(max-width:480px){#festa .fau:has(:nth-child(4)){grid-template-columns:1fr 1fr}}
