@@ -6,3 +6,9 @@ window.VIDEOS_NO_AR=false;
 window.VIDEOS=[
 {sec:'cur',curso:'ifr',v:'ifr.mp4',capa:'ifr.jpg',seg:57,t:['Treinamento IFR','IFR training'],d:['Conheça as aulas, a checklist do voo e as formas de treinar: só teoria, teoria com prática ou pacotes de horas.','See the lessons, the flight checklist and the ways to train: theory only, theory with practice, or hour packages.']}
 ];
+
+/* Avaliações reais do Google, copiadas sem mudar o texto */
+window.AVALIA=[
+{n:'Ediomar Moreira',t:'As instruções são incríveis, é uma excelente oportunidade para assimilar o conhecimento teórico à prática de um voo completo. Amei cada aula.'},
+{n:'Vitor Moreira',t:'Estou muito feliz com a NeoSimBr, escola muito boa, ótimos profissionais, simulador bem real, Super indico.'}
+];
