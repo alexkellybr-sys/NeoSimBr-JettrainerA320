@@ -1,0 +1,3 @@
+/* preços ao vivo: os mesmos do Admin; se o servidor não responder, ficam os do texto */
+{const E=[...document.querySelectorAll('[data-p]')],R={c:'c_pub',i:'i_pub',a:'pub'};
+for(const k of new Set(E.map(e=>e.dataset.p[0])))fetch('https://script.google.com/macros/s/AKfycbwBTmedXNBG3piGRuWwrvaEiVK1ni9eyb60NkhwGxA0FQ99vL8FE1zj7bIKktTJ4cr7/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:R[k]})}).then(r=>r.json()).then(z=>{const p=z.ok&&z.cfg&&z.cfg.show&&z.cfg.prices;if(p)for(const e of E){const[a,i]=e.dataset.p.split(':');if(a===k&&+p[i]>0)e.textContent='R$ '+(+p[i]).toLocaleString('pt-BR',k==='a'?{}:{minimumFractionDigits:2})}}).catch(()=>{})}
