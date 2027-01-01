@@ -121,6 +121,7 @@ const pergunta=t=>{const s=lim(t);bolha(t.replace(/[<>&]/g,c=>({'<':'&lt;','>':'
  if(/online|on-line|dist[aâ]ncia|em casa|remote/.test(s)&&!A)return CT.on[1]();
  if(/pre[cç]o|valor|custa|quanto [eé]\b|quanto sai|desconto|promo|price|cost|how much|discount/.test(s))return A?tabela(A):precos();
  if(/presente|\bgift\b/.test(s))return indica(['O <b>Piloto por um dia</b> é um ótimo presente:','<b>Pilot for a day</b> is a great gift:'],['c5']);
+ if(/e-?mails?\b|correio eletr/.test(s)&&!/senha|password|n[aã]o (chegou|recebi|veio)|login|entrar|certific/.test(s))return diz(x(['O nosso e-mail é <a href="mailto:contato@neosimbr.com">contato@neosimbr.com</a>. Se preferir uma resposta mais rápida, fale pelo WhatsApp:','Our e-mail is <a href="mailto:contato@neosimbr.com">contato@neosimbr.com</a>. For a faster answer, use WhatsApp:'])+'<br>'+ZAP(),[VOLTA]);
  for(const k of['canc','login','anac','gratis','idade','pag','cert','acesso','cel','zero','onde','sim'])if(R[k][0].test(s))return resp(k);
  if(/ingl[eê]s|icao|english/.test(s))return indica(['Para o inglês de aviação temos este:','For Aviation English we have this one:'],['pk7']);
  if(/\bifr\b|instrumento|instrument/.test(s))return indica(['No voo por instrumentos, estes são os principais:','For instrument flight, these are the main ones:'],['i1','i2']);
